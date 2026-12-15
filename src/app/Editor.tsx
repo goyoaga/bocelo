@@ -117,7 +117,7 @@ export function Editor() {
       </header>
       <div className="drawvoco-canvas">
       <Excalidraw initialData={initial} onChange={onChange} onLibraryChange={onLibraryChange}
-        langCode={lang} validateEmbeddable={() => false}
+        langCode={lang} aiEnabled={false} validateEmbeddable={() => false}
         UIOptions={{ tools: { image: true }, canvasActions: { loadScene: true, saveToActiveFile: true, toggleTheme: true, export: { saveFileToDisk: true } } }}>
         <MainMenu>
           <MainMenu.DefaultItems.LoadScene />
