@@ -1,41 +1,62 @@
-# Drawvoco
+<p align="center">
+  <img src="public/drawvoco.svg" width="72" alt="Drawvoco logo">
+</p>
 
-**Open. Draw. Share.**
+<h1 align="center">Drawvoco</h1>
+<p align="center"><strong>Open. Draw. Share.</strong><br>by bytehive lab</p>
 
-![bytehive lab](https://img.shields.io/badge/by-bytehive%20lab-111827) ![Status](https://img.shields.io/badge/status-in%20development-orange) ![Access](https://img.shields.io/badge/access-free-brightgreen) ![Hosting](https://img.shields.io/badge/hosting-GitHub%20Pages%20planned-blue) ![Privacy](https://img.shields.io/badge/privacy-local%20first-blue)
+[![Open Drawvoco](https://img.shields.io/badge/Open-Drawvoco-57C4E5)](https://goyoaga.github.io/drawvoco/) ![License](https://img.shields.io/badge/license-MIT-blue) ![Access](https://img.shields.io/badge/access-free-brightgreen) ![Status](https://img.shields.io/badge/status-public%20preview-orange)
 
-A free, fast and simple browser-based whiteboard for meetings and visual communication, by bytehive lab.
+**[Launch Drawvoco →](https://goyoaga.github.io/drawvoco/)**
 
-## Project goal
+Drawvoco is a free, local-first browser whiteboard for meetings, technical discussions and everyday visual communication. Open it from a bookmark, draw your idea and download the result to share with your team.
 
-Open from a bookmark, explain an idea visually, and download the result to share via chat or email. No account, setup or unnecessary steps.
+## Features
 
-## Planned MVP
-
-- Infinite canvas with shapes, arrows, connectors, text and freehand drawing.
+- Infinite canvas with shapes, arrows, text and freehand drawing.
 - Image import, zoom, undo and redo.
-- Built-in library of 30 technical icons for infrastructure, applications, data, communication and project management.
-- Local autosave and editable file import/export.
-- PNG and SVG export for easy sharing.
-- Light and dark modes.
+- 30 built-in editable technical symbols for infrastructure, applications, data, communication and project management.
+- Automatic local saving of the current drawing and personal library using IndexedDB.
+- Direct PNG download, SVG export and editable drawing files.
+- Light and dark themes, Spanish and English interface.
+- Responsive layout, circular color swatches and a dedicated brand identity.
+- No account, subscription or application backend.
 
-## Technical approach
+## Privacy and storage
 
-Proposed stack: React, TypeScript, Vite and the open-source Excalidraw editor. Static deployment via GitHub Pages. Drawings remain in the browser by design; no backend, external API, AI, registration, advertising or subscription is planned for the MVP.
+Drawings are designed to stay in browser storage. Download an editable copy for backups or to move between devices. Clearing site data, private browsing or closing a tab before a pending save finishes may result in lost changes. The public preview is still undergoing browser and network-request validation.
 
-## Development workflow
+## Development
 
-- `main`: stable production releases.
-- `dev`: development and testing before merging to `main`.
+React, TypeScript and Vite. Static hosting with GitHub Pages.
+
+Requires Node.js 22 and npm.
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local address displayed by Vite.
+
+```bash
+npm run typecheck
+npm run build
+npm run preview
+```
+
+- `dev`: development and testing.
+- `main`: approved public releases.
+- GitHub Actions validates builds and deploys approved changes on `main`.
 
 ## Status
 
-Project initialization. The application is not yet implemented or deployed.
+Version 0.1 — public preview. Core editor, technical library, local persistence and exports are implemented. Desktop/mobile functional testing, visual refinements and privacy verification remain in progress.
 
 ## License
 
-MIT is the intended project license; a license file and applicable third-party notices will be added before distribution.
+[MIT](LICENSE). Third-party copyright and license notices are retained in [THIRD_PARTY_NOTICES.txt](public/THIRD_PARTY_NOTICES.txt).
 
-## Project tags
+---
 
-`bytehive` · `bytehive-lab` · `drawvoco` · `whiteboard` · `excalidraw` · `react` · `typescript` · `open-source` · `github-pages` · `productivity` · `no-backend`
+Made by **bytehive lab**.
