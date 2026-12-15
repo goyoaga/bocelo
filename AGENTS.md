@@ -1,0 +1,3 @@
+# Drawvoco — Agent instructions
+
+Read `docs/PRD.md` and `README.md` before changing code. Work on `dev`, never merge to `main` or deploy without explicit approval. Implement DRV-03, DRV-04 and DRV-05 in that order. Keep the Excalidraw editor familiar and use its public API. No backend, login, telemetry, external runtime APIs, remote fonts, CDN, AI or diagram generation. Use local assets and fictitious test data. Preserve existing work. Pin compatible dependencies and retain licenses. Run lint, typecheck, unit tests, browser tests and production build as applicable; report actual results, commit SHA, limitations and remaining work. Do not mark unexecuted tests as passed. See the acceptance criteria and constraints in the PRD; raise scope changes before implementing them.
