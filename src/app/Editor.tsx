@@ -110,25 +110,29 @@ export function Editor() {
   if (!initial) return <p role="status">{spanish ? 'Abriendo Drawvoco…' : 'Opening Drawvoco…'}</p>;
   return (
     <main className="editor" aria-label="Drawvoco">
+      <header className="drawvoco-header">
+        <div className="drawvoco-brand"><img src={`${import.meta.env.BASE_URL}drawvoco.svg`} alt="" width="26" height="28"/><strong>drawvoco</strong></div>
+        <span className="drawvoco-local">{spanish ? "Pizarra local" : "Local whiteboard"}</span>
+        <button className="quick-export" type="button" disabled={exporting} onClick={downloadPNG}>{spanish ? "Descargar PNG" : "Download PNG"}</button>
+      </header>
+      <div className="drawvoco-canvas">
       <Excalidraw initialData={initial} onChange={onChange} onLibraryChange={onLibraryChange}
-        langCode={lang} validateEmbeddable={() => false}
+        langCode={lang} aiEnabled={false} validateEmbeddable={() => false}
         UIOptions={{ tools: { image: true }, canvasActions: { loadScene: true, saveToActiveFile: true, toggleTheme: true, export: { saveFileToDisk: true } } }}>
         <MainMenu>
           <MainMenu.DefaultItems.LoadScene />
           <MainMenu.DefaultItems.SaveToActiveFile />
           <MainMenu.DefaultItems.Export />
           <MainMenu.DefaultItems.SaveAsImage />
-          <MainMenu.DefaultItems.Help />
+
           <MainMenu.DefaultItems.ClearCanvas />
           <MainMenu.DefaultItems.ToggleTheme />
           <MainMenu.DefaultItems.ChangeCanvasBackground />
         </MainMenu>
       </Excalidraw>
-      <button className="quick-export" type="button" disabled={exporting} onClick={downloadPNG}>
-        {spanish ? 'Descargar PNG' : 'Download PNG'}
-      </button>
+      </div>
       {warning && <div role="alert" className="local-warning">{warning} <button type="button" onClick={() => setWarning('')} aria-label={spanish ? 'Cerrar aviso' : 'Dismiss warning'}>×</button></div>}
-      <span className="signature">Drawvoco · by bytehive lab</span>
+      <span className="signature">by bytehive lab · <a href={`${import.meta.env.BASE_URL}THIRD_PARTY_NOTICES.txt`} target="_blank" rel="noopener noreferrer">{spanish ? "Licencias" : "Licenses"}</a></span>
     </main>
   );
 }

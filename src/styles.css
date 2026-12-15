@@ -1,11 +1,52 @@
+:root { font-family: system-ui, sans-serif; --brand: #57c4e5; --night: #060a23; }
 html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
-body { font-family: system-ui, sans-serif; }
-.editor { position: relative; width: 100%; height: 100%; }
-.signature { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); font-size: 10px; color: #64748b; pointer-events: none; white-space: nowrap; }
-
-.quick-export { position: absolute; z-index: 10; right: 12px; bottom: 64px; border: 1px solid #060a23; border-radius: 8px; padding: 9px 13px; background: #060a23; color: white; font: 600 13px system-ui, sans-serif; cursor: pointer; }
+.editor { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 0; background: var(--night); }
+.drawvoco-header { box-sizing: border-box; flex: 0 0 48px; display: flex; align-items: center; gap: 16px; padding: 0 14px; background: var(--night); color: white; }
+.drawvoco-brand { display: flex; align-items: center; gap: 9px; font-size: 19px; letter-spacing: -.7px; }
+.drawvoco-brand img { display: block; }
+.drawvoco-local { color: #b6c4d2; font-size: 12px; }
+.drawvoco-canvas { position: relative; flex: 1 1 0; min-height: 0; }
+.drawvoco-canvas .excalidraw, .drawvoco-canvas .excalidraw.theme--dark {
+  --color-primary: #1683a5;
+  --color-primary-darker: #10647e;
+  --color-primary-darkest: #0d5268;
+  --color-primary-light: #d7f3fa;
+  --color-primary-contrast-offset: #d7f3fa;
+}
+.drawvoco-canvas .excalidraw.theme--dark { --color-primary: #57c4e5; --color-primary-light: #174657; --color-primary-contrast-offset: #174657; }
+.quick-export { margin-left: auto; border: 0; border-radius: 6px; padding: 8px 13px; background: var(--brand); color: var(--night); font: 650 13px system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
 .quick-export:disabled { opacity: .6; cursor: wait; }
-.quick-export:focus-visible, .local-warning button:focus-visible { outline: 3px solid #f9b80e; outline-offset: 3px; }
+.quick-export:focus-visible, .local-warning button:focus-visible, .signature a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.signature { flex: 0 0 20px; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 10px; color: #b6c4d2; background: var(--night); }
+.signature a { color: var(--brand); }
 .local-warning { position: absolute; z-index: 20; left: 50%; bottom: 110px; transform: translateX(-50%); max-width: 80%; padding: 10px 14px; border-radius: 8px; background: #fff3cd; color: #573b00; font: 13px system-ui, sans-serif; box-shadow: 0 2px 8px #0002; }
 .local-warning button { border: 0; background: transparent; color: inherit; cursor: pointer; font-size: 18px; }
-@media (max-width: 600px) { .quick-export { bottom: 100px; right: 8px; } .local-warning { bottom: 145px; } .signature { display: none; } }
+@media (max-width: 600px) { .drawvoco-header { gap: 8px; padding: 0 8px; flex-basis: 44px; } .drawvoco-local { display: none; } .drawvoco-brand { font-size: 17px; } .quick-export { padding: 7px 10px; } }
+
+/* Native editor v0.18: the extra-tools menu includes Mermaid even with aiEnabled=false.
+   Hide that menu as a whole; retain the main drawing tools and native keyboard handling. */
+.drawvoco-canvas .App-toolbar__extra-tools-trigger,
+.drawvoco-canvas .App-toolbar__extra-tools-dropdown,
+.drawvoco-canvas .library-menu-browse-button { display: none !important; }
+/* Keep the local library and its management controls, but replace its branded heading. */
+.drawvoco-canvas .library-menu-items-container__header--excal { display: none !important; }
+/* Compact vertical drawing toolbar on wide desktop; mobile retains native layout. */
+@media (min-width: 1024px) {
+  .drawvoco-canvas .App-menu_top .shapes-section { position: absolute; left: 12px; top: 58px; width: auto; }
+  .drawvoco-canvas .App-toolbar-container { flex-direction: column; }
+  .drawvoco-canvas .App-toolbar > .Stack { flex-direction: column; }
+  .drawvoco-canvas .App-toolbar .App-toolbar__divider { width: 24px; height: 1px; margin: 3px auto; }
+  .drawvoco-canvas .App-menu_top__left .selected-shape-actions { margin-left: 60px; }
+}
+
+/* Drawvoco circular color swatches: preserve native sizes, transparency and focus rings. */
+.drawvoco-canvas .excalidraw .color-picker__button {
+  --radius: 50%;
+  border-radius: 50%;
+}
+.drawvoco-canvas .excalidraw .color-picker__button::after,
+.drawvoco-canvas .excalidraw .color-picker__button-outline,
+.drawvoco-canvas .excalidraw .color-picker-swatch,
+.drawvoco-canvas .excalidraw .color-picker-transparent,
+.drawvoco-canvas .excalidraw .color-picker-label-swatch-container,
+.drawvoco-canvas .excalidraw .color-picker-label-swatch { border-radius: 50%; }
