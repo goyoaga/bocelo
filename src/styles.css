@@ -38,3 +38,15 @@ html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
   .drawvoco-canvas .App-toolbar .App-toolbar__divider { width: 24px; height: 1px; margin: 3px auto; }
   .drawvoco-canvas .App-menu_top__left .selected-shape-actions { margin-left: 60px; }
 }
+
+/* Drawvoco circular color swatches: preserve native sizes, transparency and focus rings. */
+.drawvoco-canvas .excalidraw .color-picker__button {
+  --radius: 50%;
+  border-radius: 50%;
+}
+.drawvoco-canvas .excalidraw .color-picker__button::after,
+.drawvoco-canvas .excalidraw .color-picker__button-outline,
+.drawvoco-canvas .excalidraw .color-picker-swatch,
+.drawvoco-canvas .excalidraw .color-picker-transparent,
+.drawvoco-canvas .excalidraw .color-picker-label-swatch-container,
+.drawvoco-canvas .excalidraw .color-picker-label-swatch { border-radius: 50%; }
