@@ -1,6 +1,7 @@
 import { convertToExcalidrawElements } from '@excalidraw/excalidraw';
 
-type Skeleton = Parameters<typeof convertToExcalidrawElements>[0][number];
+// The converter accepts null as well as an array; extract only the array element type.
+type Skeleton = NonNullable<Parameters<typeof convertToExcalidrawElements>[0]>[number];
 type Point = [number, number];
 const rect = (x:number,y:number,w:number,h:number):Skeleton => ({type:'rectangle',x,y,width:w,height:h});
 const oval = (x:number,y:number,w:number,h:number):Skeleton => ({type:'ellipse',x,y,width:w,height:h});
