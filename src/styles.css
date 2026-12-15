@@ -1,0 +1,4 @@
+html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { font-family: system-ui, sans-serif; }
+.editor { position: relative; width: 100%; height: 100%; }
+.signature { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); font-size: 10px; color: #64748b; pointer-events: none; white-space: nowrap; }
