@@ -50,3 +50,80 @@ html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 .drawvoco-canvas .excalidraw .color-picker-transparent,
 .drawvoco-canvas .excalidraw .color-picker-label-swatch-container,
 .drawvoco-canvas .excalidraw .color-picker-label-swatch { border-radius: 50%; }
+
+/* Drawvoco property panel — native actions, compact visual treatment. */
+.drawvoco-canvas .excalidraw {
+  --color-surface-high: #e6edf2;
+  --color-surface-mid: #f0f4f7;
+  --color-surface-low: #edf2f5;
+  --color-surface-primary-container: #57c4e5;
+  --color-on-primary-container: #060a23;
+  --color-brand-hover: #1683a5;
+  --color-brand-active: #10647e;
+  --color-primary-hover: #10647e;
+  --color-primary-light-darker: #bce7f3;
+  --color-slider-track: #1683a5;
+  --color-slider-thumb: #1683a5;
+  --color-selection: #1683a5;
+  --focus-highlight-color: #1683a5;
+}
+.drawvoco-canvas .excalidraw.theme--dark {
+  --island-bg-color: #15191f;
+  --color-surface-high: #303842;
+  --color-surface-mid: #222832;
+  --color-surface-low: #1b2028;
+  --color-on-surface: #dce3eb;
+  --color-surface-primary-container: #57c4e5;
+  --color-on-primary-container: #060a23;
+  --color-brand-hover: #57c4e5;
+  --color-brand-active: #57c4e5;
+  --color-primary-hover: #83d8ef;
+  --color-primary-light-darker: #20576a;
+  --color-slider-track: #57c4e5;
+  --color-slider-thumb: #57c4e5;
+  --color-selection: #1683a5;
+  --focus-highlight-color: #57c4e5;
+}
+.drawvoco-canvas .excalidraw .panelColumn {
+  row-gap: 8px;
+  font-family: system-ui, sans-serif;
+}
+.drawvoco-canvas .excalidraw .panelColumn fieldset {
+  min-inline-size: 0;
+}
+.drawvoco-canvas .excalidraw .panelColumn .buttonList {
+  gap: 3px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--color-surface-mid);
+  box-sizing: border-box;
+}
+.drawvoco-canvas .excalidraw .panelColumn .buttonList > label,
+.drawvoco-canvas .excalidraw .panelColumn .buttonList > button {
+  border-radius: 6px;
+}
+.drawvoco-canvas .excalidraw .panelColumn .buttonList > label.active,
+.drawvoco-canvas .excalidraw .panelColumn .buttonList > button.active {
+  background: #57c4e5;
+  color: #060a23;
+  --icon-fill-color: #060a23;
+}
+.drawvoco-canvas .excalidraw .panelColumn .range-wrapper { padding-top: 9px; padding-bottom: 20px; }
+.drawvoco-canvas .excalidraw .panelColumn .range-wrapper .value-bubble { color: var(--color-primary); font-weight: 600; }
+.drawvoco-canvas .excalidraw .panelColumn .range-wrapper .value-bubble:not(:empty)::after { content: "%"; }
+.drawvoco-canvas .excalidraw .panelColumn .range-wrapper .zero-label::after { content: "%"; }
+/* On mobile, use two columns for simple property groups, retaining full width for
+   complex controls and color popovers. Native radio targets and focus stay intact. */
+@media (min-width: 320px) {
+  .drawvoco-canvas .excalidraw .App-mobile-menu .panelColumn {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 8px;
+    align-items: start;
+  }
+  .drawvoco-canvas .excalidraw .App-mobile-menu .panelColumn > * { grid-column: 1 / -1; min-width: 0; }
+  .drawvoco-canvas .excalidraw .App-mobile-menu .panelColumn > fieldset:has(input[name="strokeStyle"]),
+  .drawvoco-canvas .excalidraw .App-mobile-menu .panelColumn > fieldset:has(input[name="sloppiness"]) { grid-column: auto; }
+}
