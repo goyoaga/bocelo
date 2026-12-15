@@ -2,3 +2,10 @@ html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 body { font-family: system-ui, sans-serif; }
 .editor { position: relative; width: 100%; height: 100%; }
 .signature { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); font-size: 10px; color: #64748b; pointer-events: none; white-space: nowrap; }
+
+.quick-export { position: absolute; z-index: 10; right: 12px; bottom: 64px; border: 1px solid #060a23; border-radius: 8px; padding: 9px 13px; background: #060a23; color: white; font: 600 13px system-ui, sans-serif; cursor: pointer; }
+.quick-export:disabled { opacity: .6; cursor: wait; }
+.quick-export:focus-visible, .local-warning button:focus-visible { outline: 3px solid #f9b80e; outline-offset: 3px; }
+.local-warning { position: absolute; z-index: 20; left: 50%; bottom: 110px; transform: translateX(-50%); max-width: 80%; padding: 10px 14px; border-radius: 8px; background: #fff3cd; color: #573b00; font: 13px system-ui, sans-serif; box-shadow: 0 2px 8px #0002; }
+.local-warning button { border: 0; background: transparent; color: inherit; cursor: pointer; font-size: 18px; }
+@media (max-width: 600px) { .quick-export { bottom: 100px; right: 8px; } .local-warning { bottom: 145px; } .signature { display: none; } }
