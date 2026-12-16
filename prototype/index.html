@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pizarra · PRE</title><link rel="stylesheet" href="./style.css"></head>
+<body><main id="workspace">
+<svg id="canvas" xmlns="http://www.w3.org/2000/svg" aria-label="Lienzo de dibujo"><g id="world"></g></svg>
+<nav id="tools" aria-label="Herramientas"></nav>
+<div class="top"><button id="clear" title="Nueva pizarra" aria-label="Nueva pizarra">☰</button><span>PRE</span></div>
+<div class="right"><button id="download" title="Descargar SVG" aria-label="Descargar SVG">↓</button></div>
+<div class="bottom"><button id="minus" aria-label="Alejar">−</button><button id="zoom" aria-label="Restablecer zoom">100%</button><button id="plus" aria-label="Acercar">+</button><button id="undo" aria-label="Deshacer">↶</button><button id="redo" aria-label="Rehacer">↷</button></div>
+<div id="properties" hidden><label>Trazo <input id="color" type="color" value="#30343b"></label><label>Grosor <input id="width" type="range" min="1" max="8" value="2"></label><button id="delete" aria-label="Eliminar selección">×</button></div>
+<div id="notice" role="status"></div>
+</main><script type="module" src="./editor.js"></script></body></html>
