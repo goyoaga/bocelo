@@ -3,15 +3,19 @@ import { catalog, icons } from './catalog.js';
 const $=id=>document.getElementById(id), svg=$('canvas'), world=$('world'), ns='http://www.w3.org/2000/svg', key='drawvoco-pre-svg-v1';
 let objects=[], tool='select', selected=null, drag=null, z=1, pan={x:0,y:0}, past=[], next=[];
 try{objects=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(objects))objects=[]}catch{objects=[]}
-const defaults={color:'#30343b',width:2,fill:'transparent',style:'solid'};
+const defaults={color:'#30343b',width:2,fill:'transparent',style:'solid',fontSize:18,fontFamily:'sans'};
+const fontSizes=[14,18,28], fontFamilies={sans:'system-ui, sans-serif',serif:'Georgia, serif'};
+const textSize=o=>fontSizes.includes(o.fontSize)?o.fontSize:18;
+const textFamily=o=>o.fontFamily==='serif'?fontFamilies.serif:fontFamilies.sans;
+const textLine=o=>Math.ceil(textSize(o)*1.22);
 const drawingTools=new Set(['rect','ellipse','diamond','arrow','line','pen','text']);
 const fillTools=new Set(['rect','ellipse','diamond']);
 const snap=()=>JSON.stringify(objects);
 function save(){try{localStorage.setItem(key,snap())}catch{$('notice').textContent='Error de guardado local'}}
 function commit(old){if(old!==snap()){past.push(old);next=[];save()}render()}
 function node(tag,a,p){const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(a))n.setAttribute(k,v);p.append(n);return n}
-const tools=[['select','Selección','↖'],['hand','Mover lienzo','✥'],['rect','Rectángulo','□'],['ellipse','Elipse','○'],['diamond','Rombo','◇'],['arrow','Flecha','↗'],['line','Línea','╱'],['pen','Dibujo libre','✎'],['text','Texto','T'],['erase','Borrador',null]];
-for(const [id,label,icon] of tools){let b=document.createElement('button');if(id==='erase'){const s=node('svg',{viewBox:'0 0 24 24','aria-hidden':'true',focusable:'false'},b);node('path',{d:'M7 20 3.8 16.8a2 2 0 0 1 0-2.8L14 3.8a2 2 0 0 1 2.8 0l4.4 4.4a2 2 0 0 1 0 2.8L12.2 20H7Z M9 9l8 8 M12 20h9'},s)}else{b.textContent=icon;b.style.fontSize='22px'};b.title=label;b.setAttribute('aria-label',label);b.dataset.tool=id;b.onclick=()=>{tool=id;selected=null;render()};$('tools').append(b)}
+const tools=[['select','Selección',null],['hand','Mover lienzo','✥'],['rect','Rectángulo','□'],['ellipse','Elipse','○'],['diamond','Rombo','◇'],['arrow','Flecha','↗'],['line','Línea','╱'],['pen','Dibujo libre','✎'],['text','Texto','T'],['erase','Borrador',null]];
+for(const [id,label,icon] of tools){let b=document.createElement('button');if(id==='select'){const s=node('svg',{viewBox:'0 0 24 24','aria-hidden':'true',focusable:'false'},b);node('path',{d:'M4 3l15 10-7 1.5-3 6.5L4 3Z'},s)}else if(id==='erase'){const s=node('svg',{viewBox:'0 0 24 24','aria-hidden':'true',focusable:'false'},b);node('path',{d:'M7 20 3.8 16.8a2 2 0 0 1 0-2.8L14 3.8a2 2 0 0 1 2.8 0l4.4 4.4a2 2 0 0 1 0 2.8L12.2 20H7Z M9 9l8 8 M12 20h9'},s)}else{b.textContent=icon;b.style.fontSize='22px'};b.title=label;b.setAttribute('aria-label',label);b.dataset.tool=id;b.onclick=()=>{tool=id;selected=null;render()};$('tools').append(b)}
 function bounds(o){return {x:Math.min(o.x,o.x+o.w),y:Math.min(o.y,o.y+o.h),width:Math.abs(o.w),height:Math.abs(o.h)}}
 function paint(o,p){const g=node('g',{'data-id':o.id,stroke:o.color,'stroke-width':o.width,'stroke-dasharray':o.style==='dash'?'8 5':o.style==='dot'?'1 5':'none',fill:'none','stroke-linejoin':'round','stroke-linecap':'round'},p),b=bounds(o);
 if(o.kind==='rect')node('rect',{...b,fill:o.fill||'transparent'},g);
@@ -19,25 +23,25 @@ if(o.kind==='ellipse')node('ellipse',{cx:b.x+b.width/2,cy:b.y+b.height/2,rx:b.wi
 if(o.kind==='diamond')node('polygon',{points:[ [b.x+b.width/2,b.y],[b.x+b.width,b.y+b.height/2],[b.x+b.width/2,b.y+b.height],[b.x,b.y+b.height/2]].map(a=>a.join(',')).join(' '),fill:o.fill||'transparent'},g);
 if(['line','arrow'].includes(o.kind)){let x=o.x+o.w,y=o.y+o.h;node('line',{x1:o.x,y1:o.y,x2:x,y2:y},g);if(o.kind==='arrow'){let a=Math.atan2(o.h,o.w);node('polyline',{points:[[x-12*Math.cos(a-.45),y-12*Math.sin(a-.45)],[x,y],[x-12*Math.cos(a+.45),y-12*Math.sin(a+.45)]].map(a=>a.join(',')).join(' ')},g)}}
 if(o.kind==='pen')node('polyline',{points:o.points.map(a=>(a.x+o.x)+','+(a.y+o.y)).join(' ')},g);
-if(o.kind==='text'){const t=node('text',{x:o.x,y:o.y+18,fill:o.color,stroke:'none','font-size':18,'font-family':'system-ui, sans-serif','xml:space':'preserve'},g);o.text.split('\n').forEach((line,i)=>{node('tspan',{x:o.x,dy:i?22:0},t).textContent=line||' '})}
+if(o.kind==='text'){const t=node('text',{x:o.x,y:o.y+textSize(o),fill:o.color,stroke:'none','font-size':textSize(o),'font-family':textFamily(o),'xml:space':'preserve'},g);o.text.split('\n').forEach((line,i)=>{node('tspan',{x:o.x,dy:i?textLine(o):0},t).textContent=line||' '})}
 if(o.kind==='icon' && icons.has(o.icon)){const b=bounds(o);const inner=node('svg',{x:b.x,y:b.y,width:b.width,height:b.height,viewBox:'0 0 24 24',overflow:'visible'},g);node('rect',{x:0,y:0,width:24,height:24,fill:'transparent',stroke:'none','pointer-events':'all'},inner);node('path',{d:icons.get(o.icon).path,'vector-effect':'non-scaling-stroke'},inner)}
 return g}
-function render(){world.replaceChildren();world.setAttribute('transform','translate('+pan.x+' '+pan.y+') scale('+z+')');for(const o of objects){const g=paint(o,world);if(o.id===selected){const b=g.getBBox();node('rect',{x:b.x-4,y:b.y-4,width:b.width+8,height:b.height+8,stroke:'#778495','stroke-dasharray':'4 3',fill:'none','pointer-events':'none'},world)}}const o=objects.find(o=>o.id===selected), settings=o||defaults, kind=o?.kind||tool;$('properties').hidden=!o&&!drawingTools.has(tool);$('color').value=settings.color;$('width').value=settings.width;$('width-value').value=settings.width;$('style').value=settings.style||'solid';$('transparent').checked=!settings.fill||settings.fill==='transparent';$('fill').value=$('transparent').checked?'#ffffff':settings.fill;$('fill-row').hidden=!fillTools.has(kind);$('width-row').hidden=kind==='text';$('style-row').hidden=kind==='text';$('delete').hidden=!o;for(const b of $('tools').children)b.setAttribute('aria-pressed',String(b.dataset.tool===tool));$('zoom').textContent=Math.round(z*100)+'%';$('undo').disabled=!past.length;$('redo').disabled=!next.length}
+function render(){world.replaceChildren();world.setAttribute('transform','translate('+pan.x+' '+pan.y+') scale('+z+')');for(const o of objects){const g=paint(o,world);if(o.id===selected){const b=g.getBBox();node('rect',{x:b.x-4,y:b.y-4,width:b.width+8,height:b.height+8,stroke:'#778495','stroke-dasharray':'4 3',fill:'none','pointer-events':'none'},world)}}const o=objects.find(o=>o.id===selected), settings=o||defaults, kind=o?.kind||tool;$('properties').hidden=!o&&!drawingTools.has(tool);$('color').value=settings.color;$('width').value=settings.width;$('width-value').value=settings.width;$('style').value=settings.style||'solid';$('transparent').checked=!settings.fill||settings.fill==='transparent';$('fill').value=$('transparent').checked?'#ffffff':settings.fill;$('fill-row').hidden=!fillTools.has(kind);$('width-row').hidden=kind==='text';$('style-row').hidden=kind==='text';$('font-size-row').hidden=kind!=='text';$('font-family-row').hidden=kind!=='text';$('font-size').value=String(textSize(settings));$('font-family').value=settings.fontFamily==='serif'?'serif':'sans';$('delete').hidden=!o;for(const b of $('tools').children)b.setAttribute('aria-pressed',String(b.dataset.tool===tool));$('zoom').textContent=Math.round(z*100)+'%';$('undo').disabled=!past.length;$('redo').disabled=!next.length}
 function pos(e){const r=svg.getBoundingClientRect();return {x:(e.clientX-r.left-pan.x)/z,y:(e.clientY-r.top-pan.y)/z}}
 // Inline HTML text editor, positioned in screen coordinates above the SVG.
 let textEdit=null;
 const measure=document.createElement('canvas').getContext('2d');
-function textMetrics(value){
-  const lines=value.split('\n');measure.font='18px system-ui, sans-serif';
-  return {w:Math.max(1,...lines.map(line=>measure.measureText(line).width)),h:lines.length*22};
+function textMetrics(value,style=defaults){
+  const lines=value.split('\n');measure.font=textSize(style)+'px '+textFamily(style);
+  return {w:Math.max(1,...lines.map(line=>measure.measureText(line).width)),h:lines.length*textLine(style)};
 }
 function positionTextEditor(){
   if(!textEdit)return;
-  const {input,point}=textEdit,r=svg.getBoundingClientRect();
+  const {input,point,style}=textEdit,r=svg.getBoundingClientRect();
   const x=r.left+pan.x+point.x*z,y=r.top+pan.y+point.y*z;
-  const m=textMetrics(input.value);
+  const m=textMetrics(input.value,style);
   const available=Math.max(32,r.right-x-8);
-  Object.assign(input.style,{left:x+'px',top:y+'px',fontSize:(18*z)+'px',lineHeight:(22*z)+'px',width:Math.min(available,Math.max(100*z,m.w*z+12))+'px',height:Math.max(24,m.h*z+8)+'px'});
+  Object.assign(input.style,{left:x+'px',top:y+'px',fontSize:(textSize(style)*z)+'px',lineHeight:(textLine(style)*z)+'px',fontFamily:textFamily(style),width:Math.min(available,Math.max(100*z,m.w*z+12))+'px',height:Math.max(24,m.h*z+8)+'px'});
   input.style.height=Math.max(input.scrollHeight,24,m.h*z+8)+'px';
 }
 function finishTextEditor(cancel=false){
@@ -45,18 +49,19 @@ function finishTextEditor(cancel=false){
   const {input,point,object,style}=textEdit;textEdit=null;
   const value=input.value.replace(/\r\n?/g,'\n');input.remove();
   if(cancel||!value.trim()){render();return}
-  const old=snap(),m=textMetrics(value);
+  const old=snap(),m=textMetrics(value,style);
   if(object){const current=objects.find(o=>o.id===object.id);if(current)Object.assign(current,{text:value,...m})}
-  else objects.push({id:crypto.randomUUID(),kind:'text',...point,...style,...m,text:value});
-  commit(old);
+  else {const created={id:crypto.randomUUID(),kind:'text',...point,...style,...m,text:value};objects.push(created);selected=created.id;}
+  if(object)selected=object.id;
+  tool='select';commit(old);
 }
 function openTextEditor(point,object=null){
   finishTextEditor();
   const input=document.createElement('textarea');
   input.id='inline-text-editor';input.setAttribute('aria-label','Editar texto del lienzo');input.spellcheck=false;input.wrap='off';input.rows=1;
   input.value=object?.text||'';
-  const style={...defaults,color:object?.color||defaults.color};
-  Object.assign(input.style,{position:'fixed',zIndex:'10',margin:'0',padding:'0',border:'0',outline:'1px dashed #778495',borderRadius:'2px',background:'#fafafa',color:style.color,fontFamily:'system-ui, sans-serif',resize:'none',overflow:'hidden',boxSizing:'content-box',touchAction:'auto'});
+  const style={...defaults,color:object?.color||defaults.color,fontSize:textSize(object||defaults),fontFamily:(object||defaults).fontFamily==='serif'?'serif':'sans'};
+  Object.assign(input.style,{position:'fixed',zIndex:'10',margin:'0',padding:'0',border:'0',outline:'1px dashed #778495',borderRadius:'2px',background:'#fafafa',color:style.color,fontFamily:textFamily(style),resize:'none',overflow:'hidden',boxSizing:'content-box',touchAction:'auto'});
   document.body.append(input);textEdit={input,point:object?{x:object.x,y:object.y}:point,object,style};
   if(object){const existing=[...world.children].find(n=>n.getAttribute('data-id')===object.id);if(existing)existing.style.visibility='hidden'}
   positionTextEditor();
@@ -145,7 +150,9 @@ function zoom(f){z=Math.max(.15,Math.min(5,z*f));render()}
 $('plus').onclick=()=>zoom(1.2);$('minus').onclick=()=>zoom(1/1.2);$('zoom').onclick=()=>{z=1;pan={x:0,y:0};render()};
 $('undo').onclick=()=>{if(past.length){next.push(snap());objects=JSON.parse(past.pop());selected=null;save();render()}};$('redo').onclick=()=>{if(next.length){past.push(snap());objects=JSON.parse(next.pop());selected=null;save();render()}};
 $('delete').onclick=()=>{const old=snap();objects=objects.filter(o=>o.id!==selected);selected=null;commit(old)};
-function setting(k,v){const o=objects.find(o=>o.id===selected);if(o){const old=snap();o[k]=v;commit(old)}else{defaults[k]=v;render()}}
+function setting(k,v){const o=objects.find(o=>o.id===selected);if(o){const old=snap();o[k]=v;if(o.kind==='text'&&(k==='fontSize'||k==='fontFamily'))Object.assign(o,textMetrics(o.text,o));commit(old)}else{defaults[k]=v;render()}}
+$('font-size').onchange=e=>{const v=Number(e.target.value);if(fontSizes.includes(v))setting('fontSize',v)};
+$('font-family').onchange=e=>{if(['sans','serif'].includes(e.target.value))setting('fontFamily',e.target.value)};
 // Native color pickers may emit input before change (especially on touch devices).
 // Capture the live value without resetting the picker during its interaction.
 $('color').oninput=e=>{if(!selected)defaults.color=e.target.value};
