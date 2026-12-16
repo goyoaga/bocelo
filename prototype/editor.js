@@ -10,8 +10,8 @@ const snap=()=>JSON.stringify(objects);
 function save(){try{localStorage.setItem(key,snap())}catch{$('notice').textContent='Error de guardado local'}}
 function commit(old){if(old!==snap()){past.push(old);next=[];save()}render()}
 function node(tag,a,p){const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(a))n.setAttribute(k,v);p.append(n);return n}
-const tools=[['select','Selección','↖'],['hand','Mover lienzo','✥'],['rect','Rectángulo','□'],['ellipse','Elipse','○'],['diamond','Rombo','◇'],['arrow','Flecha','↗'],['line','Línea','╱'],['pen','Dibujo libre','✎'],['text','Texto','T'],['erase','Borrador','⌫']];
-for(const [id,label,icon] of tools){let b=document.createElement('button');b.textContent=icon;b.style.fontSize='22px';b.title=label;b.setAttribute('aria-label',label);b.dataset.tool=id;b.onclick=()=>{tool=id;selected=null;render()};$('tools').append(b)}
+const tools=[['select','Selección','↖'],['hand','Mover lienzo','✥'],['rect','Rectángulo','□'],['ellipse','Elipse','○'],['diamond','Rombo','◇'],['arrow','Flecha','↗'],['line','Línea','╱'],['pen','Dibujo libre','✎'],['text','Texto','T'],['erase','Borrador',null]];
+for(const [id,label,icon] of tools){let b=document.createElement('button');if(id==='erase'){const s=node('svg',{viewBox:'0 0 24 24','aria-hidden':'true',focusable:'false'},b);node('path',{d:'M7 20 3.8 16.8a2 2 0 0 1 0-2.8L14 3.8a2 2 0 0 1 2.8 0l4.4 4.4a2 2 0 0 1 0 2.8L12.2 20H7Z M9 9l8 8 M12 20h9'},s)}else{b.textContent=icon;b.style.fontSize='22px'};b.title=label;b.setAttribute('aria-label',label);b.dataset.tool=id;b.onclick=()=>{tool=id;selected=null;render()};$('tools').append(b)}
 function bounds(o){return {x:Math.min(o.x,o.x+o.w),y:Math.min(o.y,o.y+o.h),width:Math.abs(o.w),height:Math.abs(o.h)}}
 function paint(o,p){const g=node('g',{'data-id':o.id,stroke:o.color,'stroke-width':o.width,'stroke-dasharray':o.style==='dash'?'8 5':o.style==='dot'?'1 5':'none',fill:'none','stroke-linejoin':'round','stroke-linecap':'round'},p),b=bounds(o);
 if(o.kind==='rect')node('rect',{...b,fill:o.fill||'transparent'},g);
