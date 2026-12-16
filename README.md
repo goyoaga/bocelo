@@ -1,62 +1,42 @@
-<p align="center">
-  <img src="public/drawvoco.svg" width="72" alt="Drawvoco logo">
-</p>
+# Drawvoco
 
-<h1 align="center">Drawvoco</h1>
-<p align="center"><strong>Open. Draw. Share.</strong><br>by bytehive lab</p>
+**Open. Draw. Share.** — by bytehive lab
 
-[![Open Drawvoco](https://img.shields.io/badge/Open-Drawvoco-57C4E5)](https://goyoaga.github.io/drawvoco/) ![License](https://img.shields.io/badge/license-MIT-blue) ![Access](https://img.shields.io/badge/access-free-brightgreen) ![Status](https://img.shields.io/badge/status-public%20preview-orange)
+[Open Drawvoco](https://goyoaga.github.io/drawvoco/) · [Preview environment](https://goyoaga.github.io/drawvoco/pre/) · [MIT license](LICENSE)
 
-**[Launch Drawvoco →](https://goyoaga.github.io/drawvoco/)**
-
-Drawvoco is a free, local-first browser whiteboard for meetings, technical discussions and everyday visual communication. Open it from a bookmark, draw your idea and download the result to share with your team.
+A free, lightweight browser whiteboard for meetings, technical discussions and everyday visual communication. No account, backend or external runtime dependencies.
 
 ## Features
 
-- Infinite canvas with shapes, arrows, text and freehand drawing.
-- Image import, zoom, undo and redo.
-- 30 built-in editable technical symbols for infrastructure, applications, data, communication and project management.
-- Automatic local saving of the current drawing and personal library using IndexedDB.
-- Direct PNG download, SVG export and editable drawing files.
-- Light and dark themes, Spanish and English interface.
-- Responsive layout, circular color swatches and a dedicated brand identity.
-- No account, subscription or application backend.
+- Native SVG canvas: rectangles, ellipses, diamonds, arrows, lines, freehand drawing and text.
+- 40 original SVG symbols in five searchable categories; click to insert or drag on desktop.
+- Selection, movement, stroke color, width, style, shape fill and eraser.
+- Zoom buttons, 100% reset, canvas panning and two-finger pinch zoom on touch devices.
+- Undo and redo, automatic local saving, editable JSON import/export and SVG download.
+- Compact responsive interface in Spanish.
 
 ## Privacy and storage
 
-Drawings are designed to stay in browser storage. Download an editable copy for backups or to move between devices. Clearing site data, private browsing or closing a tab before a pending save finishes may result in lost changes. The public preview is still undergoing browser and network-request validation.
+Drawings are saved in browser localStorage. PRO and PRE use separate storage keys. Export editable JSON for backups or to transfer drawings between environments. Clearing browser data can remove saved drawings. Earlier drawing formats are not automatically migrated. No telemetry or remote runtime services are included in the editor.
 
 ## Development
 
-React, TypeScript and Vite. Static hosting with GitHub Pages.
-
-Requires Node.js 22 and npm.
+Plain HTML, CSS and JavaScript modules; no package installation or bundler needed.
 
 ```bash
-npm install
-npm run dev
+python -m http.server 8000
 ```
 
-Open the local address displayed by Vite.
+Open http://localhost:8000 from the repository root. Node.js 22 can check JavaScript syntax with `node --input-type=module --check < editor.js` and the same command for catalog.js.
 
-```bash
-npm run typecheck
-npm run build
-npm run preview
-```
-
-- `dev`: development and testing.
-- `main`: approved public releases.
-- GitHub Actions validates builds and deploys approved changes on `main`.
+- `main`: approved production application.
+- `pre`: isolated test environment (source in prototype/).
+- GitHub Actions checks and publishes static files with versioned asset names. The PRE deployment is pinned to an approved commit.
 
 ## Status
 
-Version 0.1 — public preview. Core editor, technical library, local persistence and exports are implemented. Desktop/mobile functional testing, visual refinements and privacy verification remain in progress.
+Version 1.0 — initial independent production release. The owner validated mobile library layout, zoom buttons and pinch zoom in PRE. Full cross-browser regression testing remains pending.
 
 ## License
 
-[MIT](LICENSE). Third-party copyright and license notices are retained in [THIRD_PARTY_NOTICES.txt](public/THIRD_PARTY_NOTICES.txt).
-
----
-
-Made by **bytehive lab**.
+[MIT](LICENSE). Made by **bytehive lab**.

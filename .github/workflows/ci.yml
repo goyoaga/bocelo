@@ -1,34 +1,23 @@
 name: Drawvoco CI
 on:
   push:
-    branches: [dev, main]
+    branches: [main]
   pull_request:
     branches: [main]
-  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  build:
+  validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install dependencies
+      - name: Validate static editor
         run: |
-          if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
-      - name: Type check
-        run: npm run typecheck
-      - name: Build static site
-        run: npm run build
-      - name: Check static output
-        run: |
-          test -f dist/index.html
-          du -sh dist
-      - uses: actions/upload-artifact@v4
-        with:
-          name: drawvoco-static
-          path: dist/
-          retention-days: 7
+          node --input-type=module --check < editor.js
+          node --input-type=module --check < catalog.js
+          node --input-type=module -e 'import fs from "node:fs"; const {catalog,icons}=await import("data:text/javascript;base64,"+Buffer.from(fs.readFileSync("catalog.js")).toString("base64")); if(catalog.length!==5 || icons.size!==40 || catalog.some(([,items])=>items.length!==8)) process.exit(1)'
+          test -s index.html && test -s style.css && test -s LICENSE
+          grep -F "drawvoco-pro-svg-v1" editor.js
