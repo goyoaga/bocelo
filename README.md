@@ -38,7 +38,7 @@ Open http://localhost:8000 from the repository root. Node.js 22 can check JavaSc
 
 ## Status
 
-Version 1.4 — multi-selection, keyboard deletion and improved shape fill controls. The owner validated mobile library layout, zoom buttons and pinch zoom in PRE. Full cross-browser regression testing remains pending.
+Version 1.5 — live stroke color correction for new and existing objects, preserving multi-selection and fill controls. The owner validated mobile library layout, zoom buttons and pinch zoom in PRE. Full cross-browser regression testing remains pending.
 
 ## License
 
