@@ -11,6 +11,50 @@ const textLine=o=>Math.ceil(textSize(o)*1.22);
 const drawingTools=new Set(['rect','ellipse','arrow','line','pen','text']);
 const supportedKinds=new Set([...drawingTools,'diamond']); // Preserve previously saved diamonds.
 const fillTools=new Set(['rect','ellipse','diamond']);
+let lastFillColor='#ffffff', fillSession=null;
+const validFillColor=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v);
+const fillTargets=()=>selected.size?objects.filter(o=>selected.has(o.id)&&fillTools.has(o.kind)):(fillTools.has(tool)?[defaults]:[]);
+const fillColor=o=>validFillColor(o?.fill)?o.fill:validFillColor(o?.lastFillColor)?o.lastFillColor:lastFillColor;
+function renderFillControls(){
+  const targets=fillTargets(), first=targets[0];
+  const noFill=targets.length>0&&targets.every(o=>!validFillColor(o.fill));
+  const mixed=targets.some(o=>validFillColor(o.fill))&&!targets.every(o=>o.fill===first.fill);
+  for(const suffix of ['', '-multi']){
+    const row=$('fill-row'+suffix),picker=$('fill'+suffix),toggle=$('transparent'+suffix);
+    row.hidden=!targets.length;
+    if(!targets.length)continue;
+    if(fillSession?.picker!==picker)picker.value=fillColor(first);
+    toggle.setAttribute('aria-pressed',String(noFill));
+    toggle.title=noFill?'Restaurar relleno':'Sin relleno';
+    toggle.setAttribute('aria-label',toggle.title);
+    row.dataset.mixed=String(mixed);
+  }
+}
+function finishFillSession(){
+  if(!fillSession)return;
+  const old=fillSession.old;fillSession=null;
+  commit(old);
+}
+function applyFillColor(picker,final=false){
+  const value=picker.value;
+  if(!validFillColor(value))return;
+  if(fillSession&&fillSession.picker!==picker)finishFillSession();
+  if(!fillSession)fillSession={picker,old:snap()};
+  lastFillColor=value;
+  for(const o of fillTargets()){o.fill=value;o.lastFillColor=value}
+  if(final)finishFillSession();else render();
+}
+function toggleFill(){
+  finishFillSession();
+  const targets=fillTargets();
+  if(!targets.length)return;
+  const old=snap(),enable=targets.every(o=>!validFillColor(o.fill));
+  for(const o of targets){
+    if(enable)o.fill=fillColor(o);
+    else{if(validFillColor(o.fill))o.lastFillColor=o.fill;o.fill='transparent'}
+  }
+  commit(old);
+}
 const snap=()=>JSON.stringify(objects);
 const selectOnly=id=>{selected=new Set(id?[id]:[])};
 const selectedObject=()=>selected.size===1?objects.find(o=>selected.has(o.id)):undefined;
@@ -50,7 +94,7 @@ if(o.kind==='icon' && icons.has(o.icon)){const b=bounds(o);const inner=node('svg
 return g}
 function render(){world.replaceChildren();world.setAttribute('transform','translate('+pan.x+' '+pan.y+') scale('+z+')');for(const o of objects){const g=paint(o,world);if(selected.has(o.id)){const b=g.getBBox();const outline=node('rect',{x:b.x-4,y:b.y-4,width:b.width+8,height:b.height+8,stroke:'#778495','stroke-dasharray':'4 3',fill:'none','pointer-events':'none'},world);if(g.hasAttribute('transform'))outline.setAttribute('transform',g.getAttribute('transform'))}}if(drag?.kind==='marquee'){node('rect',{...selectionBox(drag.start,drag.end),fill:'#57C4E5','fill-opacity':'.12',stroke:'#5796b0','stroke-width':1/z,'stroke-dasharray':(4/z)+' '+(3/z),'pointer-events':'none'},world)}
 const o=selectedObject(), settings=o||defaults, kind=o?.kind||tool;
-const multiple=selected.size>1;$('properties').hidden=multiple||(!o&&!drawingTools.has(tool));$('multi-properties').hidden=!multiple;$('selection-count').textContent=selected.size+' objetos';$('color').value=settings.color;$('width').value=settings.width;$('width-value').value=settings.width;$('style').value=settings.style||'solid';$('transparent').checked=!settings.fill||settings.fill==='transparent';$('fill').value=$('transparent').checked?'#ffffff':settings.fill;$('fill-row').hidden=!fillTools.has(kind);$('width-row').hidden=kind==='text';$('style-row').hidden=kind==='text';$('font-size-row').hidden=kind!=='text';$('font-family-row').hidden=kind!=='text';$('font-size').value=String(textSize(settings));$('font-family').value=settings.fontFamily==='serif'?'serif':'sans';$('delete').hidden=!o;$('rotate-row').hidden=o?.kind!=='rect';for(const b of $('tools').children)b.setAttribute('aria-pressed',String(b.dataset.tool===tool));$('zoom').textContent=Math.round(z*100)+'%';$('undo').disabled=!past.length;$('redo').disabled=!next.length}
+const multiple=selected.size>1;$('properties').hidden=multiple||(!o&&!drawingTools.has(tool));$('multi-properties').hidden=!multiple;$('selection-count').textContent=selected.size+' objetos';$('color').value=settings.color;$('width').value=settings.width;$('width-value').value=settings.width;$('style').value=settings.style||'solid';renderFillControls();$('width-row').hidden=kind==='text';$('style-row').hidden=kind==='text';$('font-size-row').hidden=kind!=='text';$('font-family-row').hidden=kind!=='text';$('font-size').value=String(textSize(settings));$('font-family').value=settings.fontFamily==='serif'?'serif':'sans';$('delete').hidden=!o;$('rotate-row').hidden=o?.kind!=='rect';for(const b of $('tools').children)b.setAttribute('aria-pressed',String(b.dataset.tool===tool));$('zoom').textContent=Math.round(z*100)+'%';$('undo').disabled=!past.length;$('redo').disabled=!next.length}
 function pos(e){const r=svg.getBoundingClientRect();return {x:(e.clientX-r.left-pan.x)/z,y:(e.clientY-r.top-pan.y)/z}}
 // Inline HTML text editor, positioned in screen coordinates above the SVG.
 let textEdit=null, mouseTextTap=null;
@@ -96,7 +140,7 @@ function openTextEditor(point,object=null){
 }
 svg.addEventListener('dblclick',e=>{if(tool!=='select'&&tool!=='text')return;const id=e.target.closest('[data-id]')?.dataset.id;const o=objects.find(o=>o.id===id&&o.kind==='text');if(o){e.preventDefault();openTextEditor({x:o.x,y:o.y},o)}});
 window.addEventListener('resize',positionTextEditor);
-function singleDown(e){if(drag||e.button!==0)return;// Read the actual picker value before creating a new object, even if change is delayed.
+function singleDown(e){if(drag||e.button!==0)return;finishFillSession();// Read the actual picker value before creating a new object, even if change is delayed.
 if(drawingTools.has(tool)&&!selected.size)defaults.color=$('color').value;
 const p=pos(e),id=e.target.closest('[data-id]')?.dataset.id,old=snap();if(tool==='hand'){drag={kind:'pan',x:e.clientX,y:e.clientY,pan:{...pan}}}else if(tool==='select'){
   const previous=new Set(selected);
@@ -202,8 +246,15 @@ $('color').oninput=e=>{if(!selected.size)defaults.color=e.target.value};
 $('color').onchange=e=>setting('color',e.target.value);
 $('width').oninput=e=>{$('width-value').value=e.target.value};$('width').onchange=e=>setting('width',+e.target.value);
 $('style').onchange=e=>setting('style',e.target.value);
-$('fill').onchange=e=>setting('fill',e.target.value);
-$('transparent').onchange=e=>setting('fill',e.target.checked?'transparent':$('fill').value);
+for(const suffix of ['', '-multi']){
+  const picker=$('fill'+suffix);
+  picker.addEventListener('input',()=>applyFillColor(picker));
+  picker.addEventListener('change',()=>applyFillColor(picker,true));
+  picker.addEventListener('blur',finishFillSession);
+  $('transparent'+suffix).onclick=toggleFill;
+}
+document.addEventListener('pointerdown',e=>{if(fillSession&&e.target!==fillSession.picker)finishFillSession()},true);
+window.addEventListener('pagehide',()=>{if(fillSession)finishFillSession()});
 function menu(open){$('menu-panel').hidden=!open;$('menu').setAttribute('aria-expanded',String(open))}
 $('menu').onclick=()=>menu($('menu-panel').hidden);
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu-panel,.top'))menu(false)});
