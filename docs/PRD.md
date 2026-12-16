@@ -11,5 +11,7 @@ Inline text entry and editing with three sizes (14/18/28 px), two local font fam
 
 Selected rectangles rotate in 45° steps; Shift constrains rectangle drawing to a square. Legacy diamonds remain readable but are no longer a toolbar tool. Original Drawvoco mark and favicon are embedded locally.
 
+Marquee selection includes fully enclosed objects, supports simultaneous movement and deletion (Delete key), and Escape clears selection. Fill selection automatically enables fill; transparency toggle preserves the previous color. Compatible selected shapes can be filled together. These actions support undo/redo; selection itself is not a persistent group.
+
 ## Acceptance
 Owner validated mobile library layout, zoom buttons and pinch zoom in PRE. Before future releases, test mouse and touch drawing, selection, movement, library insertion, undo/redo, storage, import/export, and layout across browsers. No claim of unexecuted tests. Object resizing and individual SVG path editing are outside the current release.
