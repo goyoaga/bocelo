@@ -48,7 +48,7 @@ $('file').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.siz
 $('clear').onclick=()=>{menu(false);if(objects.length&&confirm('¿Nueva pizarra?')){const old=snap();objects=[];selected=null;commit(old)}};
 $('download').onclick=()=>{if(!objects.length)return;const out=document.createElementNS(ns,'svg');for(const o of objects)paint(o,out);svg.append(out);const b=out.getBBox();out.remove();out.setAttribute('viewBox',[b.x-16,b.y-16,b.width+32,b.height+32].join(' '));const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(out)],{type:'image/svg+xml'}));const a=document.createElement('a');a.href=url;a.download='pizarra.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 // Library items share scene history, persistence and export.
-function library(open){$('library').hidden=!open;$('library-toggle').setAttribute('aria-expanded',String(open));if(open){menu(false);$('library-search').focus()}else if(document.activeElement.closest('#library'))$('library-toggle').focus()}
+function library(open){$('library').hidden=!open;$('library-toggle').setAttribute('aria-expanded',String(open));if(open){menu(false);if(matchMedia('(min-width:651px) and (pointer:fine)').matches)$('library-search').focus({preventScroll:true})}else if(document.activeElement.closest('#library'))$('library-toggle').focus()}
 $('library-toggle').onclick=()=>library($('library').hidden);
 $('library-close').onclick=()=>library(false);
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
