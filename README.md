@@ -11,6 +11,7 @@
   <img src="https://img.shields.io/badge/acceso-gratuito-brightgreen" alt="Acceso gratuito">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-blue" alt="Licencia MIT"></a>
   <img src="https://img.shields.io/badge/privacidad-almacenamiento%20local-8B5CF6" alt="Almacenamiento local">
+  <a href="https://ko-fi.com/arielgoyoaga"><img src="https://img.shields.io/badge/Ko--fi-Inv%C3%ADtame%20a%20un%20caf%C3%A9-FF5E5B?logo=kofi&logoColor=white" alt="Invítame a un café en Ko-fi"></a>
 </p>
 
 <p align="center"><strong><a href="https://goyoaga.github.io/drawvoco/">Abrir Drawvoco →</a></strong></p>
@@ -54,6 +55,10 @@ Utiliza la opción **Guardar dibujo** para crear una copia editable y **Abrir di
 ## Gratuita y de código abierto
 
 Drawvoco se distribuye bajo la [licencia MIT](LICENSE). Puedes utilizarla gratuitamente, tanto para proyectos personales como profesionales.
+
+## Apoya el proyecto
+
+Si Drawvoco te resulta útil, puedes apoyar su desarrollo invitándome a un café en [Ko-fi](https://ko-fi.com/arielgoyoaga). Tu apoyo es totalmente voluntario.
 
 ---
 
