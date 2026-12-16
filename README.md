@@ -1,46 +1,63 @@
-# Drawvoco
+<p align="center">
+  <img src="assets/drawvoco.svg" width="72" alt="Logo de Drawvoco">
+</p>
 
-**Open. Draw. Share.** — by bytehive lab
+<h1 align="center">Drawvoco</h1>
+<p align="center"><strong>Open. Draw. Share.</strong><br>by bytehive lab</p>
 
-[Open Drawvoco](https://goyoaga.github.io/drawvoco/) · [Preview environment](https://goyoaga.github.io/drawvoco/pre/) · [MIT license](LICENSE)
+<p align="center">
+  <a href="https://goyoaga.github.io/drawvoco/"><img src="https://img.shields.io/badge/Abrir-Drawvoco-57C4E5" alt="Abrir Drawvoco"></a>
+  <img src="https://img.shields.io/badge/versi%C3%B3n-1.6-57C4E5" alt="Versión 1.6">
+  <img src="https://img.shields.io/badge/acceso-gratuito-brightgreen" alt="Acceso gratuito">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-blue" alt="Licencia MIT"></a>
+  <img src="https://img.shields.io/badge/privacidad-almacenamiento%20local-8B5CF6" alt="Almacenamiento local">
+</p>
 
-A free, lightweight browser whiteboard for meetings, technical discussions and everyday visual communication. No account, backend or external runtime dependencies.
+<p align="center"><strong><a href="https://goyoaga.github.io/drawvoco/">Abrir Drawvoco →</a></strong></p>
 
-## Features
+Drawvoco es una pizarra digital gratuita y minimalista, diseñada para transformar ideas en conversaciones visuales. Utilízala directamente desde tu navegador para explicar conceptos, organizar procesos y compartir tus ideas.
 
-- Native SVG canvas: rectangles, ellipses, arrows, lines, freehand drawing and text.
-- Inline canvas text entry and editing, three font sizes (14/18/28 px), two local font families (system sans serif and Georgia), and multiline text.
-- 40 original SVG symbols in five searchable categories; click to insert or drag on desktop.
-- Selection, movement, stroke color, width, style, shape fill and eraser. Selected rectangles rotate in 45° steps; hold Shift while drawing to create a square. Previously saved diamonds remain supported.
-- Marquee multi-selection, simultaneous movement, object count, Delete to remove selected objects and Escape to deselect.
-- Live shape fill, transparent-fill toggle with previous-color restoration, and simultaneous fill of selected compatible shapes.
-- Seven preset stroke and fill colors alongside custom color pickers; rectangular shapes support square or rounded corners.
-- Zoom buttons, 100% reset, canvas panning and two-finger pinch zoom on touch devices.
-- Undo and redo, automatic local saving, editable JSON import/export and SVG download.
-- Compact responsive interface in Spanish.
+**Sin instalación. Sin registro. Sin distracciones.**
 
-## Privacy and storage
+## Diseñada para tu día a día
 
-Drawings are saved in browser localStorage. PRO and PRE use separate storage keys. Export editable JSON for backups or to transfer drawings between environments. Clearing browser data can remove saved drawings. Earlier drawing formats are not automatically migrated. No telemetry or remote runtime services are included in the editor.
+- **Reuniones:** explica ideas y facilita la comunicación visual.
+- **Procesos y flujos de trabajo:** representa procedimientos, relaciones y conceptos mediante diagramas.
+- **Lluvia de ideas:** transforma pensamientos en bocetos y esquemas visuales.
 
-## Development
+## Funcionalidades
 
-Plain HTML, CSS and JavaScript modules; no package installation or bundler needed.
+| Función | Qué puedes hacer |
+| --- | --- |
+| Dibujo | Crear rectángulos, elipses, líneas, flechas y trazos a mano alzada. |
+| Texto | Escribir directamente en el lienzo y editar con tres tamaños y dos tipografías. |
+| Personalización | Elegir colores predefinidos o personalizados, modificar rellenos, grosor, estilo del trazo y esquinas. |
+| Biblioteca de objetos | Utilizar 40 símbolos visuales originales organizados en cinco categorías con buscador. |
+| Selección | Seleccionar, mover y eliminar uno o varios objetos a la vez. |
+| Navegación | Ampliar, reducir y desplazar el lienzo, con zoom mediante pellizco en dispositivos táctiles. |
+| Historial | Deshacer y rehacer cambios. |
+| Exportación | Descargar el dibujo como imagen SVG o como archivo JSON editable. |
+| Guardado automático | Conservar el dibujo actual en el navegador. |
 
-```bash
-python -m http.server 8000
-```
+## Tan sencillo como abrir, dibujar y compartir
 
-Open http://localhost:8000 from the repository root. Node.js 22 can check JavaScript syntax with `node --input-type=module --check < editor.js` and the same command for catalog.js.
+1. [Abre Drawvoco](https://goyoaga.github.io/drawvoco/) en tu navegador.
+2. Dibuja y organiza tus ideas con las herramientas disponibles.
+3. Descarga el resultado o guarda una copia editable para continuar más adelante.
 
-- `main`: approved production application.
-- `pre`: isolated test environment (source in prototype/).
-- GitHub Actions checks and publishes static files with versioned asset names. The PRE deployment is pinned to an approved commit.
+## Tus dibujos, en tu dispositivo
 
-## Status
+El dibujo actual se guarda localmente en tu navegador. No necesitas una cuenta ni almacenamiento en la nube. La aplicación no incorpora telemetría.
 
-Version 1.6 — preset color palettes and rectangular corner styles. The owner validated mobile library layout, zoom buttons and pinch zoom in PRE. Full cross-browser regression testing remains pending.
+Utiliza la opción **Guardar dibujo** para crear una copia editable y **Abrir dibujo** para recuperarla. Si borras los datos del navegador o utilizas navegación privada, podrías perder el dibujo guardado. Conserva una copia de los trabajos importantes.
 
-## License
+## Gratuita y de código abierto
 
-[MIT](LICENSE). Made by **bytehive lab**.
+Drawvoco se distribuye bajo la [licencia MIT](LICENSE). Puedes utilizarla gratuitamente, tanto para proyectos personales como profesionales.
+
+---
+
+<p align="center">
+  Creado por <strong><a href="https://bytehive.blog/">bytehive lab</a></strong><br>
+  <em>Open. Draw. Share.</em>
+</p>
