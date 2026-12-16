@@ -25,14 +25,15 @@ jobs:
       # PRE is a separate static prototype; production files remain unchanged.
       - uses: actions/checkout@v4
         with:
-          ref: 977cdd467310dfaab42424f633dcf8806397c01f
+          ref: 7eacb2624cbf7a982f251d15357bc50732ff7a58
           path: preview-source
       - name: Validate and include PRE
         run: |
           node --check preview-source/prototype/editor.js
+          node --check preview-source/prototype/catalog.js
           test -f preview-source/prototype/index.html
           mkdir -p dist/pre
-          cp preview-source/prototype/{index.html,style.css,editor.js} dist/pre/
+          cp preview-source/prototype/{index.html,style.css,editor.js,catalog.js} dist/pre/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
