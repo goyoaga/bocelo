@@ -7,7 +7,7 @@ Immediate browser whiteboard for meetings: open, draw, share. Free, no account, 
 Static HTML/CSS/JavaScript modules with a native SVG scene and original local icon catalog. Browser localStorage with separate production and preview keys. Static GitHub Pages deployment; assets fingerprinted by commit. Main is production; pre/prototype is the test environment.
 
 ## Release scope
-Drawing and selection, panning, shape and stroke controls, eraser, undo/redo, 40 searchable symbols across five categories, responsive mobile library, zoom buttons and two-finger pinch zoom, editable JSON import/export and SVG download.
+Inline text entry and editing with three sizes (14/18/28 px), two local font families and multiline text; drawing and selection, panning, shape and stroke controls, eraser, undo/redo, 40 searchable symbols across five categories, responsive mobile library, zoom buttons and two-finger pinch zoom, editable JSON import/export and SVG download.
 
 ## Acceptance
 Owner validated mobile library layout, zoom buttons and pinch zoom in PRE. Before future releases, test mouse and touch drawing, selection, movement, library insertion, undo/redo, storage, import/export, and layout across browsers. No claim of unexecuted tests. Object resizing and individual SVG path editing are outside the current release.
