@@ -18,3 +18,6 @@
   .library-grid{grid-template-columns:repeat(4,minmax(0,40px));gap:4px;width:100%;max-width:100%}
   .library-grid button{width:100%;min-width:0;height:40px}
 }
+
+/* Fill color and transparent state, for individual and multiple selection. */
+.fill-controls{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}.fill-controls[hidden]{display:none!important}.fill-controls label{font-size:12px;flex:1}.fill-controls input[type=color]{flex:none;width:32px;height:32px;border-radius:50%;padding:3px;cursor:pointer}.fill-controls input[type=color]::-webkit-color-swatch{border-radius:50%;border:1px solid #d5d5d5}.fill-controls input[type=color]::-moz-color-swatch{border-radius:50%;border:1px solid #d5d5d5}.no-fill{flex:none;min-width:32px;width:32px;height:32px;border:1px solid #e0e2e5}.no-fill[aria-pressed=true]{background:#e8eaed;border-color:#778495}.fill-controls[data-mixed=true] input[type=color]{outline:1px dashed #778495}#multi-properties{max-width:calc(100vw - 24px)}#multi-properties .fill-controls{margin-top:4px}#multi-properties .fill-controls label{padding-right:6px}
