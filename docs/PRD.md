@@ -15,5 +15,7 @@ Marquee selection includes fully enclosed objects, supports simultaneous movemen
 
 Stroke color updates live for new drawings and individually selected existing objects, with a single undo entry per picker session.
 
+Seven preset colors (red, green, blue, yellow, orange, black and white) complement custom stroke and fill pickers. Rectangles support square or rounded corners (radius up to 12 canvas units, constrained by dimensions); existing drawings default to square corners.
+
 ## Acceptance
 Owner validated mobile library layout, zoom buttons and pinch zoom in PRE. Before future releases, test mouse and touch drawing, selection, movement, library insertion, undo/redo, storage, import/export, and layout across browsers. No claim of unexecuted tests. Object resizing and individual SVG path editing are outside the current release.

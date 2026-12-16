@@ -14,6 +14,7 @@ A free, lightweight browser whiteboard for meetings, technical discussions and e
 - Selection, movement, stroke color, width, style, shape fill and eraser. Selected rectangles rotate in 45° steps; hold Shift while drawing to create a square. Previously saved diamonds remain supported.
 - Marquee multi-selection, simultaneous movement, object count, Delete to remove selected objects and Escape to deselect.
 - Live shape fill, transparent-fill toggle with previous-color restoration, and simultaneous fill of selected compatible shapes.
+- Seven preset stroke and fill colors alongside custom color pickers; rectangular shapes support square or rounded corners.
 - Zoom buttons, 100% reset, canvas panning and two-finger pinch zoom on touch devices.
 - Undo and redo, automatic local saving, editable JSON import/export and SVG download.
 - Compact responsive interface in Spanish.
@@ -38,7 +39,7 @@ Open http://localhost:8000 from the repository root. Node.js 22 can check JavaSc
 
 ## Status
 
-Version 1.5 — live stroke color correction for new and existing objects, preserving multi-selection and fill controls. The owner validated mobile library layout, zoom buttons and pinch zoom in PRE. Full cross-browser regression testing remains pending.
+Version 1.6 — preset color palettes and rectangular corner styles. The owner validated mobile library layout, zoom buttons and pinch zoom in PRE. Full cross-browser regression testing remains pending.
 
 ## License
 
