@@ -24,9 +24,76 @@ if(o.kind==='icon' && icons.has(o.icon)){const b=bounds(o);const inner=node('svg
 return g}
 function render(){world.replaceChildren();world.setAttribute('transform','translate('+pan.x+' '+pan.y+') scale('+z+')');for(const o of objects){const g=paint(o,world);if(o.id===selected){const b=g.getBBox();node('rect',{x:b.x-4,y:b.y-4,width:b.width+8,height:b.height+8,stroke:'#778495','stroke-dasharray':'4 3',fill:'none','pointer-events':'none'},world)}}const o=objects.find(o=>o.id===selected), settings=o||defaults, kind=o?.kind||tool;$('properties').hidden=!o&&!drawingTools.has(tool);$('color').value=settings.color;$('width').value=settings.width;$('width-value').value=settings.width;$('style').value=settings.style||'solid';$('transparent').checked=!settings.fill||settings.fill==='transparent';$('fill').value=$('transparent').checked?'#ffffff':settings.fill;$('fill-row').hidden=!fillTools.has(kind);$('width-row').hidden=kind==='text';$('style-row').hidden=kind==='text';$('delete').hidden=!o;for(const b of $('tools').children)b.setAttribute('aria-pressed',String(b.dataset.tool===tool));$('zoom').textContent=Math.round(z*100)+'%';$('undo').disabled=!past.length;$('redo').disabled=!next.length}
 function pos(e){const r=svg.getBoundingClientRect();return {x:(e.clientX-r.left-pan.x)/z,y:(e.clientY-r.top-pan.y)/z}}
-svg.onpointerdown=e=>{if(drag||e.button!==0)return;const p=pos(e),id=e.target.closest('[data-id]')?.dataset.id,old=snap();if(tool==='hand'){drag={kind:'pan',x:e.clientX,y:e.clientY,pan:{...pan}}}else if(tool==='select'){selected=id||null;if(id)drag={kind:'move',id,p,old}}else if(tool==='erase'){objects=objects.filter(o=>o.id!==id);selected=null;commit(old)}else if(tool==='text'){const text=prompt('Texto');if(text){objects.push({id:crypto.randomUUID(),kind:'text',...p,w:text.length*10,h:22,...defaults,text});commit(old)}}else{const o={id:crypto.randomUUID(),kind:tool,...p,w:0,h:0,...defaults,points:[{x:0,y:0}]};objects.push(o);drag={kind:'draw',id:o.id,p,old}}if(drag){drag.pointer=e.pointerId;svg.setPointerCapture(e.pointerId)}render()};
-svg.onpointermove=e=>{if(!drag||drag.pointer!==e.pointerId)return;const p=pos(e);if(drag.kind==='pan'){pan={x:drag.pan.x+e.clientX-drag.x,y:drag.pan.y+e.clientY-drag.y}}else{const o=objects.find(o=>o.id===drag.id);if(!o)return;if(drag.kind==='move'){o.x+=p.x-drag.p.x;o.y+=p.y-drag.p.y;drag.p=p}else if(o.kind==='pen'){o.points.push({x:p.x-o.x,y:p.y-o.y})}else{o.w=p.x-o.x;o.h=p.y-o.y}}render()};
-svg.onpointerup=e=>{if(!drag||drag.pointer!==e.pointerId)return;const d=drag;drag=null;if(d.old!==undefined)commit(d.old);else render()};svg.onpointercancel=e=>{if(!drag||drag.pointer!==e.pointerId)return;if(drag.old!==undefined)objects=JSON.parse(drag.old);drag=null;render()};
+function singleDown(e){if(drag||e.button!==0)return;const p=pos(e),id=e.target.closest('[data-id]')?.dataset.id,old=snap();if(tool==='hand'){drag={kind:'pan',x:e.clientX,y:e.clientY,pan:{...pan}}}else if(tool==='select'){selected=id||null;if(id)drag={kind:'move',id,p,old}}else if(tool==='erase'){objects=objects.filter(o=>o.id!==id);selected=null;commit(old)}else if(tool==='text'){const text=prompt('Texto');if(text){objects.push({id:crypto.randomUUID(),kind:'text',...p,w:text.length*10,h:22,...defaults,text});commit(old)}}else{const o={id:crypto.randomUUID(),kind:tool,...p,w:0,h:0,...defaults,points:[{x:0,y:0}]};objects.push(o);drag={kind:'draw',id:o.id,p,old}}if(drag){drag.pointer=e.pointerId;if(!svg.hasPointerCapture(e.pointerId))svg.setPointerCapture(e.pointerId)}render()}
+function singleMove(e){if(!drag||drag.pointer!==e.pointerId)return;const p=pos(e);if(drag.kind==='pan'){pan={x:drag.pan.x+e.clientX-drag.x,y:drag.pan.y+e.clientY-drag.y}}else{const o=objects.find(o=>o.id===drag.id);if(!o)return;if(drag.kind==='move'){o.x+=p.x-drag.p.x;o.y+=p.y-drag.p.y;drag.p=p}else if(o.kind==='pen'){o.points.push({x:p.x-o.x,y:p.y-o.y})}else{o.w=p.x-o.x;o.h=p.y-o.y}}render()}
+function singleUp(e){if(!drag||drag.pointer!==e.pointerId)return;const d=drag;drag=null;if(d.old!==undefined)commit(d.old);else render()}function singleCancel(e){if(!drag||drag.pointer!==e.pointerId)return;if(drag.old!==undefined)objects=JSON.parse(drag.old);drag=null;render()}
+
+/* Touch gestures belong to the SVG only. Defer the first touch until movement
+   or release so a two-finger gesture cannot accidentally erase or add text. */
+const touches=new Map();
+let pinch=null, pendingTouch=null, multiTouch=false;
+function localTouch(e){const r=svg.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+function touchPair(){return [...touches.values()].slice(0,2)}
+function pairGeometry(pair){const [a,b]=pair;return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}}
+function startPinch(){
+  pendingTouch=null;
+  if(drag){if(drag.old!==undefined)objects=JSON.parse(drag.old);else if(drag.kind==='pan')pan={...drag.pan};drag=null}
+  const g=pairGeometry(touchPair());
+  pinch={distance:g.d,scale:z,anchorX:(g.x-pan.x)/z,anchorY:(g.y-pan.y)/z};
+  multiTouch=true;render();
+}
+function updatePinch(){
+  if(!pinch||touches.size<2)return;
+  const g=pairGeometry(touchPair());
+  z=Math.max(.15,Math.min(5,pinch.scale*g.d/pinch.distance));
+  pan={x:g.x-pinch.anchorX*z,y:g.y-pinch.anchorY*z};
+  render();
+}
+function rememberTouch(e){
+  return {clientX:e.clientX,clientY:e.clientY,pointerId:e.pointerId,button:0,target:e.target};
+}
+svg.onpointerdown=e=>{
+  if(e.pointerType!=='touch'){if(!touches.size)singleDown(e);return}
+  e.preventDefault();
+  touches.set(e.pointerId,localTouch(e));
+  svg.setPointerCapture(e.pointerId);
+  if(touches.size>=2){if(!pinch)startPinch();return}
+  if(!multiTouch)pendingTouch=rememberTouch(e);
+};
+svg.onpointermove=e=>{
+  if(e.pointerType!=='touch'){if(!touches.size)singleMove(e);return}
+  if(!touches.has(e.pointerId))return;
+  e.preventDefault();touches.set(e.pointerId,localTouch(e));
+  if(touches.size>=2){updatePinch();return}
+  if(multiTouch)return;
+  if(pendingTouch){
+    if(Math.hypot(e.clientX-pendingTouch.clientX,e.clientY-pendingTouch.clientY)<4)return;
+    const first=pendingTouch;pendingTouch=null;singleDown(first);
+  }
+  singleMove(e);
+};
+function finishTouch(e,cancelled){
+  if(!touches.has(e.pointerId))return;
+  e.preventDefault();touches.delete(e.pointerId);
+  if(multiTouch){
+    if(touches.size>=2)startPinch();
+    else pinch=null;
+    if(!touches.size){multiTouch=false;pendingTouch=null}
+    return;
+  }
+  if(pendingTouch){
+    const first=pendingTouch;pendingTouch=null;
+    if(!cancelled){
+      // Capture is already active; complete a tap before implicit release.
+      singleDown(first);singleUp(e);
+    }
+  }else if(cancelled)singleCancel(e);else singleUp(e);
+}
+svg.onpointerup=e=>e.pointerType==='touch'?finishTouch(e,false):singleUp(e);
+svg.onpointercancel=e=>e.pointerType==='touch'?finishTouch(e,true):singleCancel(e);
+svg.addEventListener('lostpointercapture',e=>{if(e.pointerType==='touch'&&touches.has(e.pointerId))finishTouch(e,true)});
+/* Safari's legacy gesture events must not zoom the browser over the canvas. */
+for(const type of ['gesturestart','gesturechange','gestureend'])svg.addEventListener(type,e=>e.preventDefault(),{passive:false});
 function zoom(f){z=Math.max(.15,Math.min(5,z*f));render()}
 $('plus').onclick=()=>zoom(1.2);$('minus').onclick=()=>zoom(1/1.2);$('zoom').onclick=()=>{z=1;pan={x:0,y:0};render()};
 $('undo').onclick=()=>{if(past.length){next.push(snap());objects=JSON.parse(past.pop());selected=null;save();render()}};$('redo').onclick=()=>{if(next.length){past.push(snap());objects=JSON.parse(next.pop());selected=null;save();render()}};
