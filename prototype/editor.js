@@ -11,7 +11,7 @@ const textLine=o=>Math.ceil(textSize(o)*1.22);
 const drawingTools=new Set(['rect','ellipse','arrow','line','pen','text']);
 const supportedKinds=new Set([...drawingTools,'diamond']); // Preserve previously saved diamonds.
 const fillTools=new Set(['rect','ellipse','diamond']);
-let lastFillColor='#ffffff', fillSession=null;
+let lastFillColor='#ffffff', fillSession=null, strokeSession=null;
 const validFillColor=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v);
 const fillTargets=()=>selected.size?objects.filter(o=>selected.has(o.id)&&fillTools.has(o.kind)):(fillTools.has(tool)?[defaults]:[]);
 const fillColor=o=>validFillColor(o?.fill)?o.fill:validFillColor(o?.lastFillColor)?o.lastFillColor:lastFillColor;
@@ -30,6 +30,20 @@ function renderFillControls(){
     row.dataset.mixed=String(mixed);
   }
 }
+function finishStrokeSession(){
+  if(!strokeSession)return;
+  const old=strokeSession.old;strokeSession=null;commit(old);
+}
+function applyStrokeColor(picker,final=false){
+  const value=picker.value;
+  if(!validFillColor(value))return;
+  finishFillSession();
+  const o=selectedObject();
+  if(!o&&(selected.size||!drawingTools.has(tool)))return;
+  if(!strokeSession)strokeSession={old:snap()};
+  if(o)o.color=value;else defaults.color=value;
+  if(final)finishStrokeSession();else render();
+}
 function finishFillSession(){
   if(!fillSession)return;
   const old=fillSession.old;fillSession=null;
@@ -38,6 +52,7 @@ function finishFillSession(){
 function applyFillColor(picker,final=false){
   const value=picker.value;
   if(!validFillColor(value))return;
+  finishStrokeSession();
   if(fillSession&&fillSession.picker!==picker)finishFillSession();
   if(!fillSession)fillSession={picker,old:snap()};
   lastFillColor=value;
@@ -94,7 +109,7 @@ if(o.kind==='icon' && icons.has(o.icon)){const b=bounds(o);const inner=node('svg
 return g}
 function render(){world.replaceChildren();world.setAttribute('transform','translate('+pan.x+' '+pan.y+') scale('+z+')');for(const o of objects){const g=paint(o,world);if(selected.has(o.id)){const b=g.getBBox();const outline=node('rect',{x:b.x-4,y:b.y-4,width:b.width+8,height:b.height+8,stroke:'#778495','stroke-dasharray':'4 3',fill:'none','pointer-events':'none'},world);if(g.hasAttribute('transform'))outline.setAttribute('transform',g.getAttribute('transform'))}}if(drag?.kind==='marquee'){node('rect',{...selectionBox(drag.start,drag.end),fill:'#57C4E5','fill-opacity':'.12',stroke:'#5796b0','stroke-width':1/z,'stroke-dasharray':(4/z)+' '+(3/z),'pointer-events':'none'},world)}
 const o=selectedObject(), settings=o||defaults, kind=o?.kind||tool;
-const multiple=selected.size>1;$('properties').hidden=multiple||(!o&&!drawingTools.has(tool));$('multi-properties').hidden=!multiple;$('selection-count').textContent=selected.size+' objetos';$('color').value=settings.color;$('width').value=settings.width;$('width-value').value=settings.width;$('style').value=settings.style||'solid';renderFillControls();$('width-row').hidden=kind==='text';$('style-row').hidden=kind==='text';$('font-size-row').hidden=kind!=='text';$('font-family-row').hidden=kind!=='text';$('font-size').value=String(textSize(settings));$('font-family').value=settings.fontFamily==='serif'?'serif':'sans';$('delete').hidden=!o;$('rotate-row').hidden=o?.kind!=='rect';for(const b of $('tools').children)b.setAttribute('aria-pressed',String(b.dataset.tool===tool));$('zoom').textContent=Math.round(z*100)+'%';$('undo').disabled=!past.length;$('redo').disabled=!next.length}
+const multiple=selected.size>1;$('properties').hidden=multiple||(!o&&!drawingTools.has(tool));$('multi-properties').hidden=!multiple;$('selection-count').textContent=selected.size+' objetos';if(!strokeSession)$('color').value=settings.color;$('width').value=settings.width;$('width-value').value=settings.width;$('style').value=settings.style||'solid';renderFillControls();$('width-row').hidden=kind==='text';$('style-row').hidden=kind==='text';$('font-size-row').hidden=kind!=='text';$('font-family-row').hidden=kind!=='text';$('font-size').value=String(textSize(settings));$('font-family').value=settings.fontFamily==='serif'?'serif':'sans';$('delete').hidden=!o;$('rotate-row').hidden=o?.kind!=='rect';for(const b of $('tools').children)b.setAttribute('aria-pressed',String(b.dataset.tool===tool));$('zoom').textContent=Math.round(z*100)+'%';$('undo').disabled=!past.length;$('redo').disabled=!next.length}
 function pos(e){const r=svg.getBoundingClientRect();return {x:(e.clientX-r.left-pan.x)/z,y:(e.clientY-r.top-pan.y)/z}}
 // Inline HTML text editor, positioned in screen coordinates above the SVG.
 let textEdit=null, mouseTextTap=null;
@@ -140,7 +155,7 @@ function openTextEditor(point,object=null){
 }
 svg.addEventListener('dblclick',e=>{if(tool!=='select'&&tool!=='text')return;const id=e.target.closest('[data-id]')?.dataset.id;const o=objects.find(o=>o.id===id&&o.kind==='text');if(o){e.preventDefault();openTextEditor({x:o.x,y:o.y},o)}});
 window.addEventListener('resize',positionTextEditor);
-function singleDown(e){if(drag||e.button!==0)return;finishFillSession();// Read the actual picker value before creating a new object, even if change is delayed.
+function singleDown(e){if(drag||e.button!==0)return;finishFillSession();finishStrokeSession();// Read the actual picker value before creating a new object, even if change is delayed.
 if(drawingTools.has(tool)&&!selected.size)defaults.color=$('color').value;
 const p=pos(e),id=e.target.closest('[data-id]')?.dataset.id,old=snap();if(tool==='hand'){drag={kind:'pan',x:e.clientX,y:e.clientY,pan:{...pan}}}else if(tool==='select'){
   const previous=new Set(selected);
@@ -240,10 +255,10 @@ $('delete').onclick=deleteSelection;$('delete-multi').onclick=deleteSelection;
 function setting(k,v){const o=selectedObject();if(o){const old=snap();o[k]=v;if(o.kind==='text'&&(k==='fontSize'||k==='fontFamily'))Object.assign(o,textMetrics(o.text,o));commit(old)}else{defaults[k]=v;render()}}
 $('font-size').onchange=e=>{const v=Number(e.target.value);if(fontSizes.includes(v))setting('fontSize',v)};
 $('font-family').onchange=e=>{if(['sans','serif'].includes(e.target.value))setting('fontFamily',e.target.value)};
-// Native color pickers may emit input before change (especially on touch devices).
-// Capture the live value without resetting the picker during its interaction.
-$('color').oninput=e=>{if(!selected.size)defaults.color=e.target.value};
-$('color').onchange=e=>setting('color',e.target.value);
+// Update the selected object's stroke live, keeping one undo entry per picker session.
+$('color').addEventListener('input',e=>applyStrokeColor(e.target));
+$('color').addEventListener('change',e=>applyStrokeColor(e.target,true));
+$('color').addEventListener('blur',finishStrokeSession);
 $('width').oninput=e=>{$('width-value').value=e.target.value};$('width').onchange=e=>setting('width',+e.target.value);
 $('style').onchange=e=>setting('style',e.target.value);
 for(const suffix of ['', '-multi']){
@@ -253,13 +268,14 @@ for(const suffix of ['', '-multi']){
   picker.addEventListener('blur',finishFillSession);
   $('transparent'+suffix).onclick=toggleFill;
 }
-document.addEventListener('pointerdown',e=>{if(fillSession&&e.target!==fillSession.picker)finishFillSession()},true);
-window.addEventListener('pagehide',()=>{if(fillSession)finishFillSession()});
+document.addEventListener('pointerdown',e=>{if(fillSession&&e.target!==fillSession.picker)finishFillSession();if(strokeSession&&e.target!==$('color'))finishStrokeSession()},true);
+window.addEventListener('pagehide',()=>{if(fillSession)finishFillSession();if(strokeSession)finishStrokeSession()});
 function menu(open){$('menu-panel').hidden=!open;$('menu').setAttribute('aria-expanded',String(open))}
 $('menu').onclick=()=>menu($('menu-panel').hidden);
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu-panel,.top'))menu(false)});
 document.addEventListener('keydown',e=>{
   if(e.defaultPrevented||e.isComposing||e.target.closest?.('input,textarea,select,[contenteditable="true"]'))return;
+  finishStrokeSession();finishFillSession();
   if(e.key==='Delete'&&selected.size&&!drag&&!textEdit){e.preventDefault();deleteSelection()}
   if(e.key==='Escape'){menu(false);library(false);if(!drag&&!textEdit){selectOnly();render()}}
 });
