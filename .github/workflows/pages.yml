@@ -25,7 +25,7 @@ jobs:
       # PRE is a separate static prototype; production files remain unchanged.
       - uses: actions/checkout@v4
         with:
-          ref: 830094616c72d05b4ef1f1074bca513ccbcd628f
+          ref: 34108df4d67aef040678bafd9b00c9e5923a5a3f
           path: preview-source
       - name: Validate and include PRE
         run: |
