@@ -8,10 +8,10 @@ A free, lightweight browser whiteboard for meetings, technical discussions and e
 
 ## Features
 
-- Native SVG canvas: rectangles, ellipses, diamonds, arrows, lines, freehand drawing and text.
+- Native SVG canvas: rectangles, ellipses, arrows, lines, freehand drawing and text.
 - Inline canvas text entry and editing, three font sizes (14/18/28 px), two local font families (system sans serif and Georgia), and multiline text.
 - 40 original SVG symbols in five searchable categories; click to insert or drag on desktop.
-- Selection, movement, stroke color, width, style, shape fill and eraser.
+- Selection, movement, stroke color, width, style, shape fill and eraser. Selected rectangles rotate in 45° steps; hold Shift while drawing to create a square. Previously saved diamonds remain supported.
 - Zoom buttons, 100% reset, canvas panning and two-finger pinch zoom on touch devices.
 - Undo and redo, automatic local saving, editable JSON import/export and SVG download.
 - Compact responsive interface in Spanish.
@@ -36,7 +36,7 @@ Open http://localhost:8000 from the repository root. Node.js 22 can check JavaSc
 
 ## Status
 
-Version 1.2 — integrated text editing, typography and refreshed selection/eraser icons. The owner validated mobile library layout, zoom buttons and pinch zoom in PRE. Full cross-browser regression testing remains pending.
+Version 1.3 — corrected text focus, rectangle rotation, simplified tools, original logo and browser favicon. The owner validated mobile library layout, zoom buttons and pinch zoom in PRE. Full cross-browser regression testing remains pending.
 
 ## License
 

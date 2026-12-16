@@ -9,5 +9,7 @@ Static HTML/CSS/JavaScript modules with a native SVG scene and original local ic
 ## Release scope
 Inline text entry and editing with three sizes (14/18/28 px), two local font families and multiline text; drawing and selection, panning, shape and stroke controls, eraser, undo/redo, 40 searchable symbols across five categories, responsive mobile library, zoom buttons and two-finger pinch zoom, editable JSON import/export and SVG download.
 
+Selected rectangles rotate in 45° steps; Shift constrains rectangle drawing to a square. Legacy diamonds remain readable but are no longer a toolbar tool. Original Drawvoco mark and favicon are embedded locally.
+
 ## Acceptance
 Owner validated mobile library layout, zoom buttons and pinch zoom in PRE. Before future releases, test mouse and touch drawing, selection, movement, library insertion, undo/redo, storage, import/export, and layout across browsers. No claim of unexecuted tests. Object resizing and individual SVG path editing are outside the current release.
