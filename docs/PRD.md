@@ -17,5 +17,7 @@ Stroke color updates live for new drawings and individually selected existing ob
 
 Seven preset colors (red, green, blue, yellow, orange, black and white) complement custom stroke and fill pickers. Rectangles support square or rounded corners (radius up to 12 canvas units, constrained by dimensions); existing drawings default to square corners.
 
+Stroke style is selected directly with three visual buttons (solid, dashed and dotted), replacing the native dropdown. Accessible labels and pressed state reflect the current object or drawing defaults.
+
 ## Acceptance
 Owner validated mobile library layout, zoom buttons and pinch zoom in PRE. Before future releases, test mouse and touch drawing, selection, movement, library insertion, undo/redo, storage, import/export, and layout across browsers. No claim of unexecuted tests. Object resizing and individual SVG path editing are outside the current release.
