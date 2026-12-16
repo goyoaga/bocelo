@@ -22,6 +22,17 @@ jobs:
       - run: |
           if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
       - run: npm run build
+      # PRE is a separate static prototype; production files remain unchanged.
+      - uses: actions/checkout@v4
+        with:
+          ref: pre
+          path: preview-source
+      - name: Validate and include PRE
+        run: |
+          node --check preview-source/prototype/editor.js
+          test -f preview-source/prototype/index.html
+          mkdir -p dist/pre
+          cp preview-source/prototype/{index.html,style.css,editor.js} dist/pre/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
