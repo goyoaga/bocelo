@@ -34,6 +34,19 @@ jobs:
           test -f preview-source/prototype/index.html
           mkdir -p dist/pre
           cp preview-source/prototype/{index.html,style.css,editor.js,catalog.js} dist/pre/
+          # Version all PRE resources by the checked-out commit, not the page query.
+          PRE_VERSION="$(git -C preview-source rev-parse --short=12 HEAD)"
+          mv dist/pre/style.css "dist/pre/style.${PRE_VERSION}.css"
+          mv dist/pre/editor.js "dist/pre/editor.${PRE_VERSION}.js"
+          mv dist/pre/catalog.js "dist/pre/catalog.${PRE_VERSION}.js"
+          sed -i "s|./style.css|./style.${PRE_VERSION}.css|g; s|./editor.js|./editor.${PRE_VERSION}.js|g" dist/pre/index.html
+          sed -i "s|./catalog.js|./catalog.${PRE_VERSION}.js|g" "dist/pre/editor.${PRE_VERSION}.js"
+          grep -F "./style.${PRE_VERSION}.css" dist/pre/index.html
+          grep -F "./editor.${PRE_VERSION}.js" dist/pre/index.html
+          grep -F "./catalog.${PRE_VERSION}.js" "dist/pre/editor.${PRE_VERSION}.js"
+          test -f "dist/pre/catalog.${PRE_VERSION}.js"
+          node --check "dist/pre/editor.${PRE_VERSION}.js"
+          node --check "dist/pre/catalog.${PRE_VERSION}.js"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
