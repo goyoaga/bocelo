@@ -1,62 +1,68 @@
 <p align="center">
-  <img src="public/drawvoco.svg" width="72" alt="Drawvoco logo">
+  <img src="assets/drawvoco.svg" width="72" alt="Logo de Drawvoco">
 </p>
 
 <h1 align="center">Drawvoco</h1>
 <p align="center"><strong>Open. Draw. Share.</strong><br>by bytehive lab</p>
 
-[![Open Drawvoco](https://img.shields.io/badge/Open-Drawvoco-57C4E5)](https://goyoaga.github.io/drawvoco/) ![License](https://img.shields.io/badge/license-MIT-blue) ![Access](https://img.shields.io/badge/access-free-brightgreen) ![Status](https://img.shields.io/badge/status-public%20preview-orange)
+<p align="center">
+  <a href="https://goyoaga.github.io/drawvoco/"><img src="https://img.shields.io/badge/Abrir-Drawvoco-57C4E5" alt="Abrir Drawvoco"></a>
+  <img src="https://img.shields.io/badge/versi%C3%B3n-1.7.1-57C4E5" alt="Versión 1.7.1">
+  <img src="https://img.shields.io/badge/acceso-gratuito-brightgreen" alt="Acceso gratuito">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-blue" alt="Licencia MIT"></a>
+  <img src="https://img.shields.io/badge/privacidad-almacenamiento%20local-8B5CF6" alt="Almacenamiento local">
+  <a href="https://ko-fi.com/arielgoyoaga"><img src="https://img.shields.io/badge/Ko--fi-Inv%C3%ADtame%20a%20un%20caf%C3%A9-FF5E5B?logo=kofi&logoColor=white" alt="Invítame a un café en Ko-fi"></a>
+</p>
 
-**[Launch Drawvoco →](https://goyoaga.github.io/drawvoco/)**
+<p align="center"><strong><a href="https://goyoaga.github.io/drawvoco/">Abrir Drawvoco →</a></strong></p>
 
-Drawvoco is a free, local-first browser whiteboard for meetings, technical discussions and everyday visual communication. Open it from a bookmark, draw your idea and download the result to share with your team.
+Drawvoco es una pizarra digital gratuita y minimalista, diseñada para transformar ideas en conversaciones visuales. Utilízala directamente desde tu navegador para explicar conceptos, organizar procesos y compartir tus ideas.
 
-## Features
+**Sin instalación. Sin registro. Sin distracciones.**
 
-- Infinite canvas with shapes, arrows, text and freehand drawing.
-- Image import, zoom, undo and redo.
-- 30 built-in editable technical symbols for infrastructure, applications, data, communication and project management.
-- Automatic local saving of the current drawing and personal library using IndexedDB.
-- Direct PNG download, SVG export and editable drawing files.
-- Light and dark themes, Spanish and English interface.
-- Responsive layout, circular color swatches and a dedicated brand identity.
-- No account, subscription or application backend.
+## Diseñada para tu día a día
 
-## Privacy and storage
+- **Reuniones:** explica ideas y facilita la comunicación visual.
+- **Procesos y flujos de trabajo:** representa procedimientos, relaciones y conceptos mediante diagramas.
+- **Lluvia de ideas:** transforma pensamientos en bocetos y esquemas visuales.
 
-Drawings are designed to stay in browser storage. Download an editable copy for backups or to move between devices. Clearing site data, private browsing or closing a tab before a pending save finishes may result in lost changes. The public preview is still undergoing browser and network-request validation.
+## Funcionalidades
 
-## Development
+| Función | Qué puedes hacer |
+| --- | --- |
+| Dibujo | Crear rectángulos, elipses, líneas, flechas y trazos a mano alzada. |
+| Texto | Escribir directamente en el lienzo y editar con tres tamaños y dos tipografías. |
+| Personalización | Elegir colores predefinidos o personalizados, modificar rellenos, grosor, estilo del trazo mediante botones visuales (continuo, discontinuo y punteado) y esquinas. |
+| Biblioteca de objetos | Utilizar 40 símbolos visuales originales organizados en cinco categorías con buscador. |
+| Selección | Seleccionar, mover y eliminar uno o varios objetos a la vez. |
+| Navegación | Ampliar, reducir y desplazar el lienzo, con zoom mediante pellizco en dispositivos táctiles. |
+| Historial | Deshacer y rehacer cambios. |
+| Exportación | Descargar el dibujo como imagen SVG o como archivo JSON editable. |
+| Guardado automático | Conservar el dibujo actual en el navegador. |
 
-React, TypeScript and Vite. Static hosting with GitHub Pages.
+## Tan sencillo como abrir, dibujar y compartir
 
-Requires Node.js 22 and npm.
+1. [Abre Drawvoco](https://goyoaga.github.io/drawvoco/) en tu navegador.
+2. Dibuja y organiza tus ideas con las herramientas disponibles.
+3. Descarga el resultado o guarda una copia editable para continuar más adelante.
 
-```bash
-npm install
-npm run dev
-```
+## Tus dibujos, en tu dispositivo
 
-Open the local address displayed by Vite.
+El dibujo actual se guarda localmente en tu navegador. No necesitas una cuenta ni almacenamiento en la nube. Drawvoco utiliza [GoatCounter](https://www.goatcounter.com/) para obtener estadísticas de visitas en la versión pública. El editor no envía tus dibujos ni su contenido como parte de esta integración. Consulta la [política de privacidad de GoatCounter](https://www.goatcounter.com/privacy) para conocer el tratamiento de los datos de navegación.
 
-```bash
-npm run typecheck
-npm run build
-npm run preview
-```
+Utiliza la opción **Guardar dibujo** para crear una copia editable y **Abrir dibujo** para recuperarla. Si borras los datos del navegador o utilizas navegación privada, podrías perder el dibujo guardado. Conserva una copia de los trabajos importantes.
 
-- `dev`: development and testing.
-- `main`: approved public releases.
-- GitHub Actions validates builds and deploys approved changes on `main`.
+## Gratuita y de código abierto
 
-## Status
+Drawvoco se distribuye bajo la [licencia MIT](LICENSE). Puedes utilizarla gratuitamente, tanto para proyectos personales como profesionales.
 
-Version 0.1 — public preview. Core editor, technical library, local persistence and exports are implemented. Desktop/mobile functional testing, visual refinements and privacy verification remain in progress.
+## Apoya el proyecto
 
-## License
-
-[MIT](LICENSE). Third-party copyright and license notices are retained in [THIRD_PARTY_NOTICES.txt](public/THIRD_PARTY_NOTICES.txt).
+Si Drawvoco te resulta útil, puedes apoyar su desarrollo invitándome a un café en [Ko-fi](https://ko-fi.com/arielgoyoaga). Tu apoyo es totalmente voluntario.
 
 ---
 
-Made by **bytehive lab**.
+<p align="center">
+  Creado por <strong><a href="https://bytehive.blog/">bytehive lab</a></strong><br>
+  <em>Open. Draw. Share.</em>
+</p>

@@ -1,3 +1,0 @@
-# Development bootstrap (DRV-03)
-
-Use Node.js 22 LTS. Run `npm install`, then `npm run dev`. Run `npm run typecheck` and `npm run build` before review. The dependency versions are initial candidates, not locally installed or validated. Commit the generated package-lock.json after a successful install. No deployment workflow is enabled yet. The initial editor does not implement persistent autosave or the technical icon library. Browser network validation and suppression of remote library/AI/embed affordances remain required before release. Local fonts are copied during dev/build. Do not enter sensitive information until privacy QA is complete.
