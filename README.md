@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://goyoaga.github.io/drawvoco/"><img src="https://img.shields.io/badge/Abrir-Drawvoco-57C4E5" alt="Abrir Drawvoco"></a>
-  <img src="https://img.shields.io/badge/versi%C3%B3n-1.7-57C4E5" alt="Versión 1.7">
+  <img src="https://img.shields.io/badge/versi%C3%B3n-1.7.1-57C4E5" alt="Versión 1.7.1">
   <img src="https://img.shields.io/badge/acceso-gratuito-brightgreen" alt="Acceso gratuito">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-blue" alt="Licencia MIT"></a>
   <img src="https://img.shields.io/badge/privacidad-almacenamiento%20local-8B5CF6" alt="Almacenamiento local">
@@ -48,7 +48,7 @@ Drawvoco es una pizarra digital gratuita y minimalista, diseñada para transform
 
 ## Tus dibujos, en tu dispositivo
 
-El dibujo actual se guarda localmente en tu navegador. No necesitas una cuenta ni almacenamiento en la nube. La aplicación no incorpora telemetría.
+El dibujo actual se guarda localmente en tu navegador. No necesitas una cuenta ni almacenamiento en la nube. Drawvoco utiliza [GoatCounter](https://www.goatcounter.com/) para obtener estadísticas de visitas en la versión pública. El editor no envía tus dibujos ni su contenido como parte de esta integración. Consulta la [política de privacidad de GoatCounter](https://www.goatcounter.com/privacy) para conocer el tratamiento de los datos de navegación.
 
 Utiliza la opción **Guardar dibujo** para crear una copia editable y **Abrir dibujo** para recuperarla. Si borras los datos del navegador o utilizas navegación privada, podrías perder el dibujo guardado. Conserva una copia de los trabajos importantes.
 

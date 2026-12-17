@@ -1,7 +1,7 @@
 # Drawvoco — Product specification
 
 ## Purpose
-Immediate browser whiteboard for meetings: open, draw, share. Free, no account, backend, telemetry or external runtime services.
+Immediate browser whiteboard for meetings: open, draw, share. Free, no account or application backend. The editor is local-first and independent of external runtime services; production includes opt-in-by-owner GoatCounter pageview analytics.
 
 ## Architecture
 Static HTML/CSS/JavaScript modules with a native SVG scene and original local icon catalog. Browser localStorage with separate production and preview keys. Static GitHub Pages deployment; assets fingerprinted by commit. Main is production; pre/prototype is the test environment.
@@ -18,6 +18,9 @@ Stroke color updates live for new drawings and individually selected existing ob
 Seven preset colors (red, green, blue, yellow, orange, black and white) complement custom stroke and fill pickers. Rectangles support square or rounded corners (radius up to 12 canvas units, constrained by dimensions); existing drawings default to square corners.
 
 Stroke style is selected directly with three visual buttons (solid, dashed and dotted), replacing the native dropdown. Accessible labels and pressed state reflect the current object or drawing defaults.
+
+## Analytics (PRO 1.7.1)
+Owner supplied GoatCounter endpoint https://drawvoco.goatcounter.com/count on 2026-12-17. Load https://gc.zgo.at/count.js asynchronously in production index.html only. PRE stays untracked. No custom events, drawing content or identifiers are sent by the editor. Maintain the production script during future promotions; analytics failure must not block editing. README discloses analytics.
 
 ## Acceptance
 Owner validated mobile library layout, zoom buttons and pinch zoom in PRE. Before future releases, test mouse and touch drawing, selection, movement, library insertion, undo/redo, storage, import/export, and layout across browsers. No claim of unexecuted tests. Object resizing and individual SVG path editing are outside the current release.
