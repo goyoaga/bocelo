@@ -72,6 +72,27 @@ function toggleFill(){
   commit(old);
 }
 const snap=()=>JSON.stringify(objects);
+// Session-local clipboard: copies are independent of later edits to the originals.
+let clipboard=[],pasteCount=0;
+function copySelection(){
+  const source=objects.filter(o=>selected.has(o.id));
+  if(!source.length)return false;
+  clipboard=JSON.parse(JSON.stringify(source));pasteCount=0;return true;
+}
+function pasteSelection(){
+  if(!clipboard.length||objects.length+clipboard.length>2000)return false;
+  const old=snap(),offset=20*(++pasteCount)/z;
+  const copies=JSON.parse(JSON.stringify(clipboard)).map(o=>({...o,id:crypto.randomUUID(),x:o.x+offset,y:o.y+offset}));
+  objects.push(...copies);selected=new Set(copies.map(o=>o.id));tool='select';commit(old);return true;
+}
+function historyStep(from,to){
+  if(drag||textEdit||touches.size||mouseTextTap)return false;
+  finishStrokeSession();finishFillSession();
+  if(!from.length)return false;
+  to.push(snap());objects=JSON.parse(from.pop());selectOnly();save();render();return true;
+}
+function undo(){return historyStep(past,next)}
+function redo(){return historyStep(next,past)}
 const selectOnly=id=>{selected=new Set(id?[id]:[])};
 const selectedObject=()=>selected.size===1?objects.find(o=>selected.has(o.id)):undefined;
 const selectionBox=(a,b)=>({x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),width:Math.abs(b.x-a.x),height:Math.abs(b.y-a.y)});
@@ -250,7 +271,7 @@ svg.addEventListener('lostpointercapture',e=>{if(e.pointerType==='touch'&&touche
 for(const type of ['gesturestart','gesturechange','gestureend'])svg.addEventListener(type,e=>e.preventDefault(),{passive:false});
 function zoom(f){z=Math.max(.15,Math.min(5,z*f));render()}
 $('plus').onclick=()=>zoom(1.2);$('minus').onclick=()=>zoom(1/1.2);$('zoom').onclick=()=>{z=1;pan={x:0,y:0};render()};
-$('undo').onclick=()=>{if(past.length){next.push(snap());objects=JSON.parse(past.pop());selectOnly();save();render()}};$('redo').onclick=()=>{if(next.length){past.push(snap());objects=JSON.parse(next.pop());selectOnly();save();render()}};
+$('undo').onclick=undo;$('redo').onclick=redo;
 $('rotate').onclick=()=>{const o=selectedObject();if(o?.kind==='rect'){const old=snap();o.rotation=((Number.isFinite(o.rotation)?o.rotation:0)+45)%360;commit(old)}};
 $('delete').onclick=deleteSelection;$('delete-multi').onclick=deleteSelection;
 function setting(k,v){const o=selectedObject();if(o){const old=snap();o[k]=v;if(o.kind==='text'&&(k==='fontSize'||k==='fontFamily'))Object.assign(o,textMetrics(o.text,o));commit(old)}else{defaults[k]=v;render()}}
@@ -276,10 +297,19 @@ function menu(open){$('menu-panel').hidden=!open;$('menu').setAttribute('aria-ex
 $('menu').onclick=()=>menu($('menu-panel').hidden);
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu-panel,.top'))menu(false)});
 document.addEventListener('keydown',e=>{
-  if(e.defaultPrevented||e.isComposing||e.target.closest?.('input,textarea,select,[contenteditable="true"]'))return;
+  if(e.defaultPrevented||e.isComposing||e.target.isContentEditable||e.target.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"])'))return;
+  if(drag||textEdit||touches.size||mouseTextTap)return;
   finishStrokeSession();finishFillSession();
-  if(e.key==='Delete'&&selected.size&&!drag&&!textEdit){e.preventDefault();deleteSelection()}
-  if(e.key==='Escape'){menu(false);library(false);if(!drag&&!textEdit){selectOnly();render()}}
+  const key=e.key.toLowerCase(),modifier=(e.ctrlKey||e.metaKey)&&!e.altKey;
+  if(modifier){
+    if(key==='c'&&!e.shiftKey&&selected.size){e.preventDefault();if(!e.repeat)copySelection()}
+    else if(key==='v'&&!e.shiftKey&&clipboard.length){e.preventDefault();if(!e.repeat)pasteSelection()}
+    else if(key==='z'){e.preventDefault();if(e.shiftKey)redo();else undo()}
+    else if(key==='y'&&!e.shiftKey){e.preventDefault();redo()}
+    return;
+  }
+  if(e.key==='Delete'&&selected.size){e.preventDefault();deleteSelection()}
+  if(e.key==='Escape'){menu(false);library(false);selectOnly();render()}
 });
 $('save-editable').onclick=()=>{menu(false);const blob=new Blob([JSON.stringify({version:1,objects})],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='pizarra.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $('load-editable').onclick=()=>{menu(false);$('file').click()};
