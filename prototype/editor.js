@@ -120,7 +120,7 @@ function node(tag,a,p){const n=document.createElementNS(ns,tag);for(const [k,v] 
 const tools=[['select','Selección',null],['hand','Mover lienzo','✥'],['rect','Rectángulo','□'],['ellipse','Elipse','○'],['arrow','Flecha','↗'],['line','Línea','╱'],['pen','Dibujo libre','✎'],['text','Texto','T'],['erase','Borrador',null]];
 for(const [id,label,icon] of tools){let b=document.createElement('button');if(id==='select'){const s=node('svg',{viewBox:'0 0 24 24','aria-hidden':'true',focusable:'false'},b);node('path',{d:'M4 3l15 10-7 1.5-3 6.5L4 3Z'},s)}else if(id==='erase'){const s=node('svg',{viewBox:'0 0 24 24','aria-hidden':'true',focusable:'false'},b);node('path',{d:'M7 20 3.8 16.8a2 2 0 0 1 0-2.8L14 3.8a2 2 0 0 1 2.8 0l4.4 4.4a2 2 0 0 1 0 2.8L12.2 20H7Z M9 9l8 8 M12 20h9'},s)}else{b.textContent=icon;b.style.fontSize='22px'};b.title=label;b.setAttribute('aria-label',label);b.dataset.tool=id;b.onclick=()=>{tool=id;selectOnly();render()};$('tools').append(b)}
 function bounds(o){return {x:Math.min(o.x,o.x+o.w),y:Math.min(o.y,o.y+o.h),width:Math.abs(o.w),height:Math.abs(o.h)}}
-function paint(o,p){const g=node('g',{'data-id':o.id,stroke:o.color,'stroke-width':o.width,'stroke-dasharray':o.style==='dash'?'8 5':o.style==='dot'?'1 5':'none',fill:'none','stroke-linejoin':'round','stroke-linecap':'round'},p),b=bounds(o);
+function paint(o,p){const g=node('g',{'data-id':o.id,stroke:o.color,'stroke-width':o.width,'stroke-dasharray':o.style==='dash'?`${4*o.width} ${2.5*o.width}`:o.style==='dot'?`${Math.max(.1,o.width*.15)} ${2.5*o.width}`:'none',fill:'none','stroke-linejoin':'round','stroke-linecap':'round'},p),b=bounds(o);
 if(o.kind==='rect'){if(Number.isFinite(o.rotation)&&o.rotation%360)g.setAttribute('transform',`rotate(${o.rotation} ${b.x+b.width/2} ${b.y+b.height/2})`);node('rect',{...b,rx:o.rounded===true?Math.min(12,b.width/2,b.height/2):0,fill:o.fill||'transparent'},g)}
 if(o.kind==='ellipse')node('ellipse',{cx:b.x+b.width/2,cy:b.y+b.height/2,rx:b.width/2,ry:b.height/2,fill:o.fill||'transparent'},g);
 if(o.kind==='diamond')node('polygon',{points:[ [b.x+b.width/2,b.y],[b.x+b.width,b.y+b.height/2],[b.x+b.width/2,b.y+b.height],[b.x,b.y+b.height/2]].map(a=>a.join(',')).join(' '),fill:o.fill||'transparent'},g);
@@ -131,7 +131,7 @@ if(o.kind==='icon' && icons.has(o.icon)){const b=bounds(o);const inner=node('svg
 return g}
 function render(){world.replaceChildren();world.setAttribute('transform','translate('+pan.x+' '+pan.y+') scale('+z+')');for(const o of objects){const g=paint(o,world);if(selected.has(o.id)){const b=g.getBBox();const outline=node('rect',{x:b.x-4,y:b.y-4,width:b.width+8,height:b.height+8,stroke:'#778495','stroke-dasharray':'4 3',fill:'none','pointer-events':'none'},world);if(g.hasAttribute('transform'))outline.setAttribute('transform',g.getAttribute('transform'))}}if(drag?.kind==='marquee'){node('rect',{...selectionBox(drag.start,drag.end),fill:'#57C4E5','fill-opacity':'.12',stroke:'#5796b0','stroke-width':1/z,'stroke-dasharray':(4/z)+' '+(3/z),'pointer-events':'none'},world)}
 const o=selectedObject(), settings=o||defaults, kind=o?.kind||tool;
-const multiple=selected.size>1;$('properties').hidden=multiple||(!o&&!drawingTools.has(tool));$('multi-properties').hidden=!multiple;$('selection-count').textContent=selected.size+' objetos';if(!strokeSession)$('color').value=settings.color;updatePalette('palette-stroke',settings.color);$('corner-row').hidden=kind!=='rect';$('corners').value=settings.rounded===true?'rounded':'square';$('width').value=settings.width;$('width-value').value=settings.width;for(const b of $('style').children)b.setAttribute('aria-pressed',String(b.dataset.style===(settings.style||'solid')));renderFillControls();$('width-row').hidden=kind==='text';$('style-row').hidden=kind==='text';$('font-size-row').hidden=kind!=='text';$('font-family-row').hidden=kind!=='text';$('font-size').value=String(textSize(settings));$('font-family').value=settings.fontFamily==='serif'?'serif':'sans';$('delete').hidden=!o;$('rotate-row').hidden=o?.kind!=='rect';for(const b of $('tools').children)b.setAttribute('aria-pressed',String(b.dataset.tool===tool));$('zoom').textContent=Math.round(z*100)+'%';$('undo').disabled=!past.length;$('redo').disabled=!next.length}
+const multiple=selected.size>1;$('properties').hidden=multiple||(!o&&!drawingTools.has(tool));$('multi-properties').hidden=!multiple;$('selection-count').textContent=selected.size+' objetos';if(!strokeSession)$('color').value=settings.color;updatePalette('palette-stroke',settings.color);$('corner-row').hidden=kind!=='rect';updateChoices('corners',settings.rounded===true?'rounded':'square');updateChoices('width',settings.width);for(const b of $('style').children)b.setAttribute('aria-pressed',String(b.dataset.style===(settings.style||'solid')));renderFillControls();$('width-row').hidden=kind==='text';$('style-row').hidden=kind==='text';$('font-size-row').hidden=kind!=='text';$('font-family-row').hidden=kind!=='text';updateChoices('font-size',textSize(settings));updateChoices('font-family',settings.fontFamily==='serif'?'serif':'sans');$('delete').hidden=!o;$('rotate-row').hidden=o?.kind!=='rect';for(const b of $('tools').children)b.setAttribute('aria-pressed',String(b.dataset.tool===tool));$('zoom').textContent=Math.round(z*100)+'%';$('undo').disabled=!past.length;$('redo').disabled=!next.length}
 function pos(e){const r=svg.getBoundingClientRect();return {x:(e.clientX-r.left-pan.x)/z,y:(e.clientY-r.top-pan.y)/z}}
 // Inline HTML text editor, positioned in screen coordinates above the SVG.
 let textEdit=null, mouseTextTap=null;
@@ -272,17 +272,17 @@ for(const type of ['gesturestart','gesturechange','gestureend'])svg.addEventList
 function zoom(f){z=Math.max(.15,Math.min(5,z*f));render()}
 $('plus').onclick=()=>zoom(1.2);$('minus').onclick=()=>zoom(1/1.2);$('zoom').onclick=()=>{z=1;pan={x:0,y:0};render()};
 $('undo').onclick=undo;$('redo').onclick=redo;
+
 $('rotate').onclick=()=>{const o=selectedObject();if(o?.kind==='rect'){const old=snap();o.rotation=((Number.isFinite(o.rotation)?o.rotation:0)+45)%360;commit(old)}};
 $('delete').onclick=deleteSelection;$('delete-multi').onclick=deleteSelection;
 function setting(k,v){const o=selectedObject();if(o){const old=snap();o[k]=v;if(o.kind==='text'&&(k==='fontSize'||k==='fontFamily'))Object.assign(o,textMetrics(o.text,o));commit(old)}else{defaults[k]=v;render()}}
-$('corners').onchange=e=>setting('rounded',e.target.value==='rounded');
-$('font-size').onchange=e=>{const v=Number(e.target.value);if(fontSizes.includes(v))setting('fontSize',v)};
-$('font-family').onchange=e=>{if(['sans','serif'].includes(e.target.value))setting('fontFamily',e.target.value)};
+function updateChoices(id,value){for(const b of $(id).children)b.setAttribute('aria-pressed',String(b.dataset.value===String(value)))}
+for(const [id,k,convert] of [['corners','rounded',v=>v==='rounded'],['width','width',Number],['font-size','fontSize',Number],['font-family','fontFamily',v=>v]])for(const b of $(id).children)b.onclick=()=>setting(k,convert(b.dataset.value));
 // Update the selected object's stroke live, keeping one undo entry per picker session.
 $('color').addEventListener('input',e=>applyStrokeColor(e.target));
 $('color').addEventListener('change',e=>applyStrokeColor(e.target,true));
 $('color').addEventListener('blur',finishStrokeSession);
-$('width').oninput=e=>{$('width-value').value=e.target.value};$('width').onchange=e=>setting('width',+e.target.value);
+
 for(const b of $('style').children)b.onclick=()=>setting('style',b.dataset.style);
 for(const suffix of ['', '-multi']){
   const picker=$('fill'+suffix);
