@@ -22,6 +22,9 @@ Stroke style is selected directly with three visual buttons (solid, dashed and d
 ## Release 1.8
 Keyboard copy/paste uses a session-local deep-copy clipboard with fresh object IDs and a single history entry per paste. Ctrl/Cmd+Z and redo shortcuts share button history. Direct manipulation supports resize and rotation of individual and multiple selections, with endpoint controls for lines/arrows. Panel closed on initial load; palette icon toggles contextual properties, compact mobile layout, custom color wheels, three stroke widths (2/4/6), width-aware dash patterns, visual corners and typography. Initial defaults: black, no fill, width 2, solid, square corners. Logo only in toolbar; export icon and label. Preserve legacy object geometry and production storage key; optional textScale extends editable JSON. PRE contains no analytics.
 
+## Release 1.8.1
+Separate panel collapse from deletion in single and multiple selection. Chevron closes properties without clearing selection or modifying scene/history; explicit trash button labeled Eliminar objeto(s) deletes selection. Palette toggle remains non-destructive.
+
 ## Analytics (PRO 1.7.1)
 Owner supplied GoatCounter endpoint https://drawvoco.goatcounter.com/count on 2026-12-17. Load https://gc.zgo.at/count.js asynchronously in production index.html only. PRE stays untracked. No custom events, drawing content or identifiers are sent by the editor. Maintain the production script during future promotions; analytics failure must not block editing. README discloses analytics.
 

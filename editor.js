@@ -398,7 +398,9 @@ for(const suffix of ['', '-multi']){
 }
 document.addEventListener('pointerdown',e=>{if(fillSession&&e.target!==fillSession.picker)finishFillSession();if(strokeSession&&e.target!==$('color'))finishStrokeSession()},true);
 window.addEventListener('pagehide',()=>{if(fillSession)finishFillSession();if(strokeSession)finishStrokeSession()});
-$('properties-toggle').onclick=()=>{propertiesOpen=!propertiesOpen;render()};
+function setPropertiesOpen(open){propertiesOpen=open;render()}
+$('properties-toggle').onclick=()=>setPropertiesOpen(!propertiesOpen);
+for(const id of ['properties-close','multi-properties-close'])$(id).onclick=()=>{setPropertiesOpen(false);$('properties-toggle').focus({preventScroll:true})};
 function menu(open){$('menu-panel').hidden=!open;$('menu').setAttribute('aria-expanded',String(open))}
 $('menu').onclick=()=>menu($('menu-panel').hidden);
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu-panel,.top'))menu(false)});

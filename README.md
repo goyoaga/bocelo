@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://goyoaga.github.io/drawvoco/"><img src="https://img.shields.io/badge/Abrir-Drawvoco-57C4E5" alt="Abrir Drawvoco"></a>
-  <img src="https://img.shields.io/badge/versi%C3%B3n-1.8-57C4E5" alt="Versión 1.8">
+  <img src="https://img.shields.io/badge/versi%C3%B3n-1.8.1-57C4E5" alt="Versión 1.8.1">
   <img src="https://img.shields.io/badge/acceso-gratuito-brightgreen" alt="Acceso gratuito">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-blue" alt="Licencia MIT"></a>
   <img src="https://img.shields.io/badge/privacidad-almacenamiento%20local-8B5CF6" alt="Almacenamiento local">
