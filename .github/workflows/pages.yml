@@ -21,7 +21,7 @@ jobs:
           node-version: '22'
       - uses: actions/checkout@v4
         with:
-          ref: 541af22d85a7613409f8b482af45d2ed5ee20521
+          ref: 47eded31bba7327a9eb86cf2c2a15fe22b3cc662
           path: preview-source
       - name: Validate and prepare static releases
         shell: bash
