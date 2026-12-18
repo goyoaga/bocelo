@@ -44,7 +44,7 @@ Boceló es una pizarra digital gratuita y minimalista, diseñada para transforma
 | Pantalla completa | Ampliar el área de trabajo con el botón situado entre la paleta y Exportar, en navegadores compatibles. |
 | Historial | Deshacer y rehacer cambios con botones o atajos de teclado. |
 | Atajos | Copiar y pegar objetos (Ctrl/Cmd+C y V), deshacer (Ctrl/Cmd+Z) y rehacer (Ctrl+Y o Ctrl/Cmd+Shift+Z). |
-| Exportación | Descargar la pizarra como imagen SVG con fondo transparente o como archivo JSON editable. |
+| Exportación | Guardar la pizarra como JSON editable o exportarla en PNG/SVG, con nombre personalizado y fondo blanco o transparente. |
 | Guardado automático | Conservar el dibujo actual en el navegador. |
 
 ## Tan sencillo como abrir, dibujar y compartir
@@ -52,6 +52,8 @@ Boceló es una pizarra digital gratuita y minimalista, diseñada para transforma
 1. [Abre Boceló](https://goyoaga.github.io/bocelo/) en tu navegador.
 2. Dibuja y organiza tus ideas con las herramientas disponibles.
 3. Descarga el resultado o guarda una copia editable para continuar más adelante.
+
+[Consultar la ayuda de Boceló](https://goyoaga.github.io/bocelo/ayuda/).
 
 ## Tus dibujos, en tu dispositivo
 

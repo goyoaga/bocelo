@@ -50,6 +50,9 @@ jobs:
             mkdir -p dist/pre/ayuda
             cp preview-source/prototype/ayuda/index.html dist/pre/ayuda/index.html
           fi
+          test -s ayuda/index.html
+          mkdir -p dist/ayuda
+          cp ayuda/index.html dist/ayuda/index.html
           cp LICENSE dist/LICENSE
           cp LICENSE dist/pre/LICENSE
           touch dist/.nojekyll
