@@ -21,7 +21,7 @@ jobs:
           node-version: '22'
       - uses: actions/checkout@v4
         with:
-          ref: fddc22adff086b98ae78f45be04b3d3bbc43a0ef
+          ref: 31c0be01e9aeb43b192618b508a30186d24661bd
           path: preview-source
       - name: Validate and prepare static releases
         shell: bash
@@ -46,6 +46,10 @@ jobs:
           }
           publish . dist "$(git rev-parse --short=12 HEAD)"
           publish preview-source/prototype dist/pre "$(git -C preview-source rev-parse --short=12 HEAD)"
+          if test -s preview-source/prototype/ayuda/index.html; then
+            mkdir -p dist/pre/ayuda
+            cp preview-source/prototype/ayuda/index.html dist/pre/ayuda/index.html
+          fi
           cp LICENSE dist/LICENSE
           cp LICENSE dist/pre/LICENSE
           touch dist/.nojekyll
