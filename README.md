@@ -6,7 +6,6 @@
 <p align="center"><strong>Abre. Dibuja. Comparte.</strong><br>by bytehive lab</p>
 
 <p align="center">
-  <a href="https://goyoaga.github.io/bocelo/"><img src="https://img.shields.io/badge/Abrir-Bocel%C3%B3-57C4E5" alt="Abrir Boceló"></a>
   <img src="https://img.shields.io/badge/versi%C3%B3n-1.8.3-57C4E5" alt="Versión 1.8.3">
   <img src="https://img.shields.io/badge/acceso-gratuito-brightgreen" alt="Acceso gratuito">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-blue" alt="Licencia MIT"></a>
@@ -14,7 +13,7 @@
   <a href="https://ko-fi.com/arielgoyoaga"><img src="https://img.shields.io/badge/Ko--fi-Inv%C3%ADtame%20a%20un%20caf%C3%A9-FF5E5B?logo=kofi&logoColor=white" alt="Invítame a un café en Ko-fi"></a>
 </p>
 
-<p align="center"><strong><a href="https://goyoaga.github.io/bocelo/">Abrir Boceló →</a></strong></p>
+**[Abrir Boceló](https://goyoaga.github.io/bocelo/)**
 
 Boceló es una pizarra digital gratuita y minimalista, diseñada para transformar ideas en conversaciones visuales. Utilízala directamente desde tu navegador para explicar conceptos, organizar procesos y compartir tus ideas.
 
@@ -71,6 +70,6 @@ Si Boceló te resulta útil, puedes apoyar su desarrollo invitándome a un café
 ---
 
 <p align="center">
-  Creado por <strong><a href="https://bytehive.blog/">bytehive lab</a></strong><br>
+  Creado por <strong><a href="https://bytehive.pro/">bytehive lab</a></strong><br>
   <em>Abre. Dibuja. Comparte.</em>
 </p>
