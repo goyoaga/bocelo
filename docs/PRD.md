@@ -32,7 +32,7 @@ Selecting a drawing tool closes the properties panel and resets creation default
 Native fullscreen toggle between palette and export. Detect standard or WebKit support; hide on unsupported browsers. Fullscreen change events synchronize icon, accessible label and pressed state, including browser-initiated exit. No scene, history, zoom or storage changes. Actual browser compatibility testing remains pending.
 
 ## Analytics (PRO 1.7.1)
-Owner supplied GoatCounter endpoint https://drawvoco.goatcounter.com/count on 2026-12-17. Load https://gc.zgo.at/count.js asynchronously in production index.html only. PRE stays untracked. No custom events, drawing content or identifiers are sent by the editor. Maintain the production script during future promotions; analytics failure must not block editing. README discloses analytics.
+Owner supplied the new Boceló GoatCounter endpoint https://bocelo.goatcounter.com/count on 2026-12-18, replacing the former Drawvoco site. Load https://gc.zgo.at/count.js asynchronously in production index.html only. PRE stays untracked. No custom events, drawing content or identifiers are sent by the editor. Maintain the production script during future promotions; analytics failure must not block editing. README discloses analytics.
 
 ## Acceptance
 Owner validated mobile library layout, zoom buttons and pinch zoom in PRE. Before future releases, test mouse and touch drawing, selection, movement, library insertion, undo/redo, storage, import/export, and layout across browsers. No claim of unexecuted tests. Individual SVG path editing is outside the current release. Real-device regression testing of the 1.8 geometry and panel changes remains pending.
