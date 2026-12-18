@@ -3,7 +3,8 @@ import { catalog, icons } from './catalog.js';
 const $=id=>document.getElementById(id), svg=$('canvas'), world=$('world'), ns='http://www.w3.org/2000/svg', key='drawvoco-pre-svg-v1';
 let objects=[], tool='select', selected=new Set(), drag=null, z=1, pan={x:0,y:0}, past=[], next=[];
 try{objects=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(objects))objects=[]}catch{objects=[]}
-const defaults={color:'#30343b',width:2,fill:'transparent',style:'solid',fontSize:18,fontFamily:'sans',rounded:false};
+let propertiesOpen=false;
+const defaults={color:'#000000',width:2,fill:'transparent',style:'solid',fontSize:18,fontFamily:'sans',rounded:false};
 const fontSizes=[14,18,28], fontFamilies={sans:'system-ui, sans-serif',serif:'Georgia, serif'};
 const textSize=o=>fontSizes.includes(o.fontSize)?o.fontSize:18;
 const textFamily=o=>o.fontFamily==='serif'?fontFamilies.serif:fontFamilies.sans;
@@ -233,7 +234,7 @@ if(o.kind==='icon' && icons.has(o.icon)){const b=bounds(o);const inner=node('svg
 return g}
 function render(){world.replaceChildren();world.setAttribute('transform','translate('+pan.x+' '+pan.y+') scale('+z+')');for(const o of objects)paint(o,world);drawHandles();if(drag?.kind==='marquee'){node('rect',{...selectionBox(drag.start,drag.end),fill:'#57C4E5','fill-opacity':'.12',stroke:'#5796b0','stroke-width':1/z,'stroke-dasharray':(4/z)+' '+(3/z),'pointer-events':'none'},world)}
 const o=selectedObject(), settings=o||defaults, kind=o?.kind||tool;
-const multiple=selected.size>1;$('properties').hidden=multiple||(!o&&!drawingTools.has(tool));$('multi-properties').hidden=!multiple;$('selection-count').textContent=selected.size+' objetos';if(!strokeSession)$('color').value=settings.color;updatePalette('palette-stroke',settings.color);$('corner-row').hidden=kind!=='rect';updateChoices('corners',settings.rounded===true?'rounded':'square');updateChoices('width',settings.width);for(const b of $('style').children)b.setAttribute('aria-pressed',String(b.dataset.style===(settings.style||'solid')));renderFillControls();$('width-row').hidden=kind==='text';$('style-row').hidden=kind==='text';$('font-size-row').hidden=kind!=='text';$('font-family-row').hidden=kind!=='text';updateChoices('font-size',textSize(settings));updateChoices('font-family',settings.fontFamily==='serif'?'serif':'sans');$('delete').hidden=!o;for(const b of $('tools').children)b.setAttribute('aria-pressed',String(b.dataset.tool===tool));$('zoom').textContent=Math.round(z*100)+'%';$('undo').disabled=!past.length;$('redo').disabled=!next.length}
+const multiple=selected.size>1,available=multiple||!!o||drawingTools.has(tool);$('properties-toggle').disabled=!available;$('properties-toggle').setAttribute('aria-expanded',String(propertiesOpen&&available));$('properties').hidden=!propertiesOpen||multiple||!available;$('multi-properties').hidden=!propertiesOpen||!multiple;$('selection-count').textContent=selected.size+' objetos';if(!strokeSession)$('color').value=settings.color;updatePalette('palette-stroke',settings.color);$('corner-row').hidden=kind!=='rect';updateChoices('corners',settings.rounded===true?'rounded':'square');updateChoices('width',settings.width);for(const b of $('style').children)b.setAttribute('aria-pressed',String(b.dataset.style===(settings.style||'solid')));renderFillControls();$('width-row').hidden=kind==='text';$('style-row').hidden=kind==='text';$('font-size-row').hidden=kind!=='text';$('font-family-row').hidden=kind!=='text';updateChoices('font-size',textSize(settings));updateChoices('font-family',settings.fontFamily==='serif'?'serif':'sans');$('delete').hidden=!o;for(const b of $('tools').children)b.setAttribute('aria-pressed',String(b.dataset.tool===tool));$('zoom').textContent=Math.round(z*100)+'%';$('undo').disabled=!past.length;$('redo').disabled=!next.length}
 function pos(e){const r=svg.getBoundingClientRect();return {x:(e.clientX-r.left-pan.x)/z,y:(e.clientY-r.top-pan.y)/z}}
 // Inline HTML text editor, positioned in screen coordinates above the SVG.
 let textEdit=null, mouseTextTap=null;
@@ -397,6 +398,7 @@ for(const suffix of ['', '-multi']){
 }
 document.addEventListener('pointerdown',e=>{if(fillSession&&e.target!==fillSession.picker)finishFillSession();if(strokeSession&&e.target!==$('color'))finishStrokeSession()},true);
 window.addEventListener('pagehide',()=>{if(fillSession)finishFillSession();if(strokeSession)finishStrokeSession()});
+$('properties-toggle').onclick=()=>{propertiesOpen=!propertiesOpen;render()};
 function menu(open){$('menu-panel').hidden=!open;$('menu').setAttribute('aria-expanded',String(open))}
 $('menu').onclick=()=>menu($('menu-panel').hidden);
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu-panel,.top'))menu(false)});
@@ -434,7 +436,7 @@ $('library-search').addEventListener('input',renderLibrary);
 // Preset colors use the same live update and history paths as custom colors.
 const presetColors=[["Rojo","#e53935"],["Verde","#43a047"],["Azul","#1e88e5"],["Amarillo","#fdd835"],["Naranja","#fb8c00"],["Negro","#000000"],["Blanco","#ffffff"]];
 function updatePalette(id,value){
-  for(const button of $(id).children)button.setAttribute('aria-pressed',String(button.dataset.color===value?.toLowerCase()));
+  for(const button of $(id).querySelectorAll('.color-swatch'))button.setAttribute('aria-pressed',String(button.dataset.color===value?.toLowerCase()));
 }
 function mountPalette(id,pickerId,apply){
   const host=$(id);
@@ -443,7 +445,7 @@ function mountPalette(id,pickerId,apply){
     button.dataset.color=color;button.style.setProperty('--swatch',color);
     button.title=name;button.setAttribute('aria-label',name);button.setAttribute('aria-pressed','false');
     button.onclick=()=>{finishFillSession();finishStrokeSession();const picker=$(pickerId);picker.value=color;apply(picker,true)};
-    host.append(button);
+    host.insertBefore(button,host.querySelector('.custom-color'));
   }
 }
 mountPalette('palette-stroke','color',applyStrokeColor);
