@@ -25,6 +25,9 @@ Keyboard copy/paste uses a session-local deep-copy clipboard with fresh object I
 ## Release 1.8.1
 Separate panel collapse from deletion in single and multiple selection. Chevron closes properties without clearing selection or modifying scene/history; explicit trash button labeled Eliminar objeto(s) deletes selection. Palette toggle remains non-destructive.
 
+## Release 1.8.2
+Selecting a drawing tool closes the properties panel and resets creation defaults to black, transparent fill, width 2, solid line and square corners. Explicit creation styling applies to the next completed drawing only; editing an existing object preserves its properties independently. The panel does not reopen when a selection becomes available again. No geometry changes.
+
 ## Analytics (PRO 1.7.1)
 Owner supplied GoatCounter endpoint https://drawvoco.goatcounter.com/count on 2026-12-17. Load https://gc.zgo.at/count.js asynchronously in production index.html only. PRE stays untracked. No custom events, drawing content or identifiers are sent by the editor. Maintain the production script during future promotions; analytics failure must not block editing. README discloses analytics.
 
