@@ -8,7 +8,7 @@ const initialDefaults=Object.freeze({color:'#000000',width:2,fill:'transparent',
 const defaults={...initialDefaults};
 // Pending appearance applies only to the next newly created object.
 function resetDefaults(){for(const k of Object.keys(defaults))delete defaults[k];Object.assign(defaults,initialDefaults);lastFillColor='#ffffff'}
-function chooseTool(id){finishStrokeSession();finishFillSession();resetDefaults();propertiesOpen=false;tool=id;selectOnly();render()}
+function chooseTool(id){finishStrokeSession();finishFillSession();if(id==='erase'&&selected.size){if(drag||textEdit)return;resetDefaults();propertiesOpen=false;tool='select';deleteSelection();return}resetDefaults();propertiesOpen=false;tool=id;selectOnly();render()}
 const fontSizes=[14,18,28], fontFamilies={sans:'system-ui, sans-serif',serif:'Georgia, serif'};
 const textSize=o=>fontSizes.includes(o.fontSize)?o.fontSize:18;
 const textFamily=o=>o.fontFamily==='serif'?fontFamilies.serif:fontFamilies.sans;
