@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://goyoaga.github.io/drawvoco/"><img src="https://img.shields.io/badge/Abrir-Drawvoco-57C4E5" alt="Abrir Drawvoco"></a>
-  <img src="https://img.shields.io/badge/versi%C3%B3n-1.8.2-57C4E5" alt="Versión 1.8.2">
+  <img src="https://img.shields.io/badge/versi%C3%B3n-1.8.3-57C4E5" alt="Versión 1.8.3">
   <img src="https://img.shields.io/badge/acceso-gratuito-brightgreen" alt="Acceso gratuito">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-blue" alt="Licencia MIT"></a>
   <img src="https://img.shields.io/badge/privacidad-almacenamiento%20local-8B5CF6" alt="Almacenamiento local">
@@ -36,6 +36,7 @@ Drawvoco es una pizarra digital gratuita y minimalista, diseñada para transform
 | Biblioteca de objetos | Utilizar 40 símbolos visuales originales organizados en cinco categorías con buscador. |
 | Selección | Seleccionar, mover, redimensionar, rotar y eliminar objetos individualmente o en conjunto. |
 | Navegación | Ampliar, reducir y desplazar el lienzo, con zoom mediante pellizco en dispositivos táctiles. |
+| Pantalla completa | Ampliar el área de trabajo con el botón situado entre la paleta y Exportar, en navegadores compatibles. |
 | Historial | Deshacer y rehacer cambios con botones o atajos de teclado. |
 | Atajos | Copiar y pegar objetos (Ctrl/Cmd+C y V), deshacer (Ctrl/Cmd+Z) y rehacer (Ctrl+Y o Ctrl/Cmd+Shift+Z). |
 | Exportación | Descargar el dibujo como imagen SVG o como archivo JSON editable. |

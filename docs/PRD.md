@@ -28,6 +28,9 @@ Separate panel collapse from deletion in single and multiple selection. Chevron 
 ## Release 1.8.2
 Selecting a drawing tool closes the properties panel and resets creation defaults to black, transparent fill, width 2, solid line and square corners. Explicit creation styling applies to the next completed drawing only; editing an existing object preserves its properties independently. The panel does not reopen when a selection becomes available again. No geometry changes.
 
+## Release 1.8.3
+Native fullscreen toggle between palette and export. Detect standard or WebKit support; hide on unsupported browsers. Fullscreen change events synchronize icon, accessible label and pressed state, including browser-initiated exit. No scene, history, zoom or storage changes. Actual browser compatibility testing remains pending.
+
 ## Analytics (PRO 1.7.1)
 Owner supplied GoatCounter endpoint https://drawvoco.goatcounter.com/count on 2026-12-17. Load https://gc.zgo.at/count.js asynchronously in production index.html only. PRE stays untracked. No custom events, drawing content or identifiers are sent by the editor. Maintain the production script during future promotions; analytics failure must not block editing. README discloses analytics.
 

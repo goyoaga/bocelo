@@ -38,3 +38,6 @@
 
 /* Distinct non-destructive panel collapse and explicit object deletion. */
 .panel-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-shrink:0}.panel-close{min-width:32px;width:32px;height:30px;padding:0;border:1px solid #e0e2e5}.panel-close svg{width:18px;height:18px}.delete-object{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:34px;margin-top:3px;border-top:1px solid #e0e2e5;color:#626a74;font-size:12px;flex-shrink:0}.delete-object[hidden]{display:none!important}.delete-object svg{width:17px;height:17px}.delete-object:hover{color:#b42318;background:#fff2f0}
+
+/* Fullscreen is hidden on unsupported browsers; controls remain reachable. */
+#fullscreen-toggle[hidden]{display:none!important}#fullscreen-toggle{flex:0 0 auto;padding:0}html:fullscreen,html:-webkit-full-screen{background:#fafafa}@media(max-width:360px){.top{left:6px}.right{right:6px}.right button{min-width:30px}.right #download{padding:0 4px}.right #download span{display:none}}
