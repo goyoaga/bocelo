@@ -402,6 +402,36 @@ for(const suffix of ['', '-multi']){
 }
 document.addEventListener('pointerdown',e=>{if(fillSession&&e.target!==fillSession.picker)finishFillSession();if(strokeSession&&e.target!==$('color'))finishStrokeSession()},true);
 window.addEventListener('pagehide',()=>{if(fillSession)finishFillSession();if(strokeSession)finishStrokeSession()});
+/* Native fullscreen: capability detection, no scene or history changes. */
+const fullscreenButton=$('fullscreen-toggle'),fullscreenRoot=document.documentElement;
+const fullscreenRequest=fullscreenRoot.requestFullscreen||fullscreenRoot.webkitRequestFullscreen;
+const fullscreenExit=document.exitFullscreen||document.webkitExitFullscreen;
+const fullscreenElement=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
+const fullscreenAvailable=()=>Boolean(typeof fullscreenRequest==='function'&&typeof fullscreenExit==='function'&&(document.fullscreenEnabled??document.webkitFullscreenEnabled??true));
+let fullscreenPending=false;
+function syncFullscreen(){
+  const active=Boolean(fullscreenElement()),label=active?'Salir de pantalla completa':'Pantalla completa';
+  fullscreenButton.hidden=!active&&!fullscreenAvailable();
+  fullscreenButton.disabled=fullscreenPending;
+  fullscreenButton.setAttribute('aria-pressed',String(active));
+  fullscreenButton.setAttribute('aria-label',label);
+  fullscreenButton.title=label;
+  $('fullscreen-icon').setAttribute('d',active?'M3 8h5V3m13 5h-5V3M8 21v-5H3m13 5v-5h5':'M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5');
+  positionTextEditor();
+}
+fullscreenButton.onclick=async()=>{
+  if(fullscreenPending||(!fullscreenElement()&&!fullscreenAvailable()))return;
+  fullscreenPending=true;fullscreenButton.disabled=true;
+  try{
+    if(fullscreenElement())await fullscreenExit.call(document);
+    else await fullscreenRequest.call(fullscreenRoot);
+  }catch{
+    $('notice').textContent='El navegador no permite cambiar a pantalla completa.';
+  }finally{fullscreenPending=false;syncFullscreen()}
+};
+for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,syncFullscreen);
+for(const event of ['fullscreenerror','webkitfullscreenerror'])document.addEventListener(event,()=>{fullscreenPending=false;syncFullscreen();$('notice').textContent='El navegador no permite cambiar a pantalla completa.'});
+syncFullscreen();
 function setPropertiesOpen(open){propertiesOpen=open;render()}
 $('properties-toggle').onclick=()=>setPropertiesOpen(!propertiesOpen);
 for(const id of ['properties-close','multi-properties-close'])$(id).onclick=()=>{setPropertiesOpen(false);$('properties-toggle').focus({preventScroll:true})};
