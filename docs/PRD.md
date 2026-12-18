@@ -9,7 +9,7 @@ Static HTML/CSS/JavaScript modules with a native SVG scene and original local ic
 ## Release scope
 Inline text entry and editing with three sizes (14/18/28 px), two local font families and multiline text; drawing and selection, panning, shape and stroke controls, eraser, undo/redo, 40 searchable symbols across five categories, responsive mobile library, zoom buttons and two-finger pinch zoom, editable JSON import/export and SVG download.
 
-Selected rectangles rotate in 45° steps; Shift constrains rectangle drawing to a square. Legacy diamonds remain readable but are no longer a toolbar tool. Original Drawvoco mark and favicon are embedded locally.
+Selected objects rotate freely using the canvas handle; Shift snaps rotation to 15° increments. Shift constrains rectangle drawing to a square. Legacy diamonds remain readable but are no longer a toolbar tool. Original Drawvoco mark and favicon are embedded locally.
 
 Marquee selection includes fully enclosed objects, supports simultaneous movement and deletion (Delete key), and Escape clears selection. Fill selection automatically enables fill; transparency toggle preserves the previous color. Compatible selected shapes can be filled together. These actions support undo/redo; selection itself is not a persistent group.
 
@@ -19,8 +19,11 @@ Seven preset colors (red, green, blue, yellow, orange, black and white) compleme
 
 Stroke style is selected directly with three visual buttons (solid, dashed and dotted), replacing the native dropdown. Accessible labels and pressed state reflect the current object or drawing defaults.
 
+## Release 1.8
+Keyboard copy/paste uses a session-local deep-copy clipboard with fresh object IDs and a single history entry per paste. Ctrl/Cmd+Z and redo shortcuts share button history. Direct manipulation supports resize and rotation of individual and multiple selections, with endpoint controls for lines/arrows. Panel closed on initial load; palette icon toggles contextual properties, compact mobile layout, custom color wheels, three stroke widths (2/4/6), width-aware dash patterns, visual corners and typography. Initial defaults: black, no fill, width 2, solid, square corners. Logo only in toolbar; export icon and label. Preserve legacy object geometry and production storage key; optional textScale extends editable JSON. PRE contains no analytics.
+
 ## Analytics (PRO 1.7.1)
 Owner supplied GoatCounter endpoint https://drawvoco.goatcounter.com/count on 2026-12-17. Load https://gc.zgo.at/count.js asynchronously in production index.html only. PRE stays untracked. No custom events, drawing content or identifiers are sent by the editor. Maintain the production script during future promotions; analytics failure must not block editing. README discloses analytics.
 
 ## Acceptance
-Owner validated mobile library layout, zoom buttons and pinch zoom in PRE. Before future releases, test mouse and touch drawing, selection, movement, library insertion, undo/redo, storage, import/export, and layout across browsers. No claim of unexecuted tests. Object resizing and individual SVG path editing are outside the current release.
+Owner validated mobile library layout, zoom buttons and pinch zoom in PRE. Before future releases, test mouse and touch drawing, selection, movement, library insertion, undo/redo, storage, import/export, and layout across browsers. No claim of unexecuted tests. Individual SVG path editing is outside the current release. Real-device regression testing of the 1.8 geometry and panel changes remains pending.

@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://goyoaga.github.io/drawvoco/"><img src="https://img.shields.io/badge/Abrir-Drawvoco-57C4E5" alt="Abrir Drawvoco"></a>
-  <img src="https://img.shields.io/badge/versi%C3%B3n-1.7.1-57C4E5" alt="Versión 1.7.1">
+  <img src="https://img.shields.io/badge/versi%C3%B3n-1.8-57C4E5" alt="Versión 1.8">
   <img src="https://img.shields.io/badge/acceso-gratuito-brightgreen" alt="Acceso gratuito">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-blue" alt="Licencia MIT"></a>
   <img src="https://img.shields.io/badge/privacidad-almacenamiento%20local-8B5CF6" alt="Almacenamiento local">
@@ -32,11 +32,12 @@ Drawvoco es una pizarra digital gratuita y minimalista, diseñada para transform
 | --- | --- |
 | Dibujo | Crear rectángulos, elipses, líneas, flechas y trazos a mano alzada. |
 | Texto | Escribir directamente en el lienzo y editar con tres tamaños y dos tipografías. |
-| Personalización | Elegir colores predefinidos o personalizados, modificar rellenos, grosor, estilo del trazo mediante botones visuales (continuo, discontinuo y punteado) y esquinas. |
+| Personalización | Abrir el panel con el icono de paleta y elegir colores, relleno, tres grosores, estilos de trazo y esquinas mediante controles visuales. |
 | Biblioteca de objetos | Utilizar 40 símbolos visuales originales organizados en cinco categorías con buscador. |
-| Selección | Seleccionar, mover y eliminar uno o varios objetos a la vez. |
+| Selección | Seleccionar, mover, redimensionar, rotar y eliminar objetos individualmente o en conjunto. |
 | Navegación | Ampliar, reducir y desplazar el lienzo, con zoom mediante pellizco en dispositivos táctiles. |
-| Historial | Deshacer y rehacer cambios. |
+| Historial | Deshacer y rehacer cambios con botones o atajos de teclado. |
+| Atajos | Copiar y pegar objetos (Ctrl/Cmd+C y V), deshacer (Ctrl/Cmd+Z) y rehacer (Ctrl+Y o Ctrl/Cmd+Shift+Z). |
 | Exportación | Descargar el dibujo como imagen SVG o como archivo JSON editable. |
 | Guardado automático | Conservar el dibujo actual en el navegador. |
 
